@@ -72,9 +72,10 @@ export default function ResetPassword() {
                 New Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <Lock className="h-5 w-5" style={{ color: 'var(--text-muted)' }} />
-                </div>
+                <Lock
+                  className="h-5 w-5 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                  style={{ color: 'var(--text-muted)' }}
+                />
                 <input
                   type="password"
                   value={password}
@@ -91,9 +92,10 @@ export default function ResetPassword() {
                 Confirm Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <Lock className="h-5 w-5" style={{ color: 'var(--text-muted)' }} />
-                </div>
+                <Lock
+                  className="h-5 w-5 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                  style={{ color: 'var(--text-muted)' }}
+                />
                 <input
                   type="password"
                   value={confirmPassword}

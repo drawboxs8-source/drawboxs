@@ -113,24 +113,26 @@ export default function Register() {
                     <label className="block text-sm font-semibold mb-2" style={{ color: 'var(--text-main)' }}>
                       Password
                     </label>
-                    <div className="flex items-center w-full rounded-2xl palette-input overflow-hidden">
-                      <div className="pl-4 shrink-0 flex items-center justify-center" style={{ color: 'var(--text-muted)' }}>
-                        <Lock className="w-5 h-5 shrink-0" />
-                      </div>
+                    <div className="relative">
+                      <Lock
+                        className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 pointer-events-none"
+                        style={{ color: 'var(--text-muted)' }}
+                      />
                       <input
                         type={showPassword ? 'text' : 'password'}
                         name="password"
                         onChange={handleChange}
                         placeholder="••••••••"
-                        className="w-full pl-3 py-3 bg-transparent outline-none [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden"
-                        style={{ color: 'var(--text-main)' }}
+                        className="w-full pl-12 py-3 rounded-2xl palette-input [&::-ms-reveal]:hidden [&::-webkit-reveal]:hidden"
+                        style={{ paddingRight: '3rem' }}
                         required
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="px-4 h-full shrink-0 flex items-center justify-center outline-none cursor-pointer"
-                        style={{ color: 'var(--text-sub)' }}
+                        className="absolute top-1/2 -translate-y-1/2 p-1 flex items-center justify-center outline-none cursor-pointer"
+                        style={{ right: '0.75rem', color: 'var(--text-sub)' }}
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
                       >
                         {showPassword ? (
                           <EyeOff className="w-5 h-5 shrink-0" />

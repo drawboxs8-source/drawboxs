@@ -14,7 +14,6 @@ import {
   MapPin,
   Phone,
   Send,
-  Receipt,
   ArrowRight,
   CreditCard,
 } from 'lucide-react';
@@ -263,23 +262,11 @@ export default function Landing() {
                   : '0 24px 64px -16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
               }}
             >
-              <div
-                className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full"
-                style={{
-                  background: isLight ? 'rgba(255, 255, 255, 0.7)' : 'rgba(11, 15, 23, 0.6)',
-                  border: '1px solid var(--palette-10-border)',
-                  backdropFilter: 'blur(10px)',
-                }}
-              >
-                <Receipt className="w-4 h-4" style={{ color: 'var(--palette-10)' }} />
-                <span className="text-sm font-semibold" style={{ color: 'var(--palette-10)' }}>
-                  Turn Your Bills Into Cash
-                </span>
+              <div className="flex justify-center mb-6">
+                <h1 className="text-6xl md:text-8xl leading-tight brand-curly">
+                  Drawboxs
+                </h1>
               </div>
-
-              <h1 className="text-6xl md:text-8xl mb-6 leading-tight brand-curly">
-                Drawboxs
-              </h1>
 
               <p
                 className="text-xl md:text-2xl font-semibold mb-4 max-w-3xl mx-auto"
