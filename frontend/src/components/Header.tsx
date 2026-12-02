@@ -1,10 +1,11 @@
 import { Link, useLocation } from 'react-router';
-import { Moon, Sun, Menu, X, Eye } from 'lucide-react';
+import { Moon, Sun, Menu, X, Eye, Heart } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useLiveViewers } from '../context/LiveViewersContext';
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import toast from 'react-hot-toast';
+import DonationModal from './DonationModal';
 
 function BrandWithLiveViewers({ viewerCount }: { viewerCount: number }) {
   return (
@@ -37,6 +38,7 @@ export default function Header() {
   const { viewerCount } = useLiveViewers();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [donationModalOpen, setDonationModalOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(() => Boolean(localStorage.getItem('token')));
 
   const isLanding = location.pathname === '/';
@@ -83,7 +85,18 @@ export default function Header() {
 
             <div className="flex items-center gap-2 sm:gap-4">
               {(isLanding || isPublicPricing) && (
-                <div className="hidden sm:flex items-center gap-4">
+                <div className="hidden sm:flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setDonationModalOpen(true)}
+                    className="palette-btn-donation cursor-pointer"
+                  >
+                    <Heart
+                      className="w-4 h-4 flex-shrink-0"
+                      style={{ color: '#ef4444', fill: '#ef4444' }}
+                    />
+                    <span>Donation</span>
+                  </button>
                   <Link
                     to="/login"
                     className="px-6 py-2 rounded-full font-medium transition-colors"
@@ -131,6 +144,21 @@ export default function Header() {
                 className="sm:hidden mt-4 pt-4 flex flex-col gap-3"
                 style={{ borderTop: '1px solid var(--palette-30-border)' }}
               >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setDonationModalOpen(true);
+                  }}
+                  className="palette-btn-donation w-full rounded-xl cursor-pointer"
+                  style={{ borderRadius: '0.75rem' }}
+                >
+                  <Heart
+                    className="w-4 h-4 flex-shrink-0"
+                    style={{ color: '#ef4444', fill: '#ef4444' }}
+                  />
+                  <span>Donation</span>
+                </button>
                 <Link
                   to="/login"
                   onClick={() => setMobileMenuOpen(false)}
@@ -149,6 +177,10 @@ export default function Header() {
             )}
           </AnimatePresence>
         </nav>
+        <DonationModal
+          isOpen={donationModalOpen}
+          onClose={() => setDonationModalOpen(false)}
+        />
       </header>
     );
   }

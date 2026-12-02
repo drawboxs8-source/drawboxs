@@ -106,6 +106,88 @@ body {
   border-color: var(--palette-10);
 }
 
+.palette-btn-donation {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.35rem;
+  border-radius: 9999px;
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+  background: transparent;
+  color: var(--palette-10);
+  border: 1.5px solid var(--palette-10);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.palette-btn-donation:hover:not(:disabled) {
+  background-color: var(--palette-10-soft);
+  box-shadow: 0 8px 20px -8px var(--palette-10-shadow);
+}
+
+.dark .palette-btn-donation {
+  background: transparent;
+  color: var(--palette-10-light);
+  border-color: var(--palette-10-light);
+}
+
+.dark .palette-btn-donation:hover:not(:disabled) {
+  background-color: var(--palette-10-soft);
+}
+
+.donation-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.donation-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 1.5rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background-color: var(--palette-60);
+  border: 1px solid var(--palette-30-border);
+  color: var(--text-main);
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+}
+
+.donation-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--palette-30);
+  color: var(--text-sub);
+  border: 1px solid var(--palette-30-border);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.donation-modal-close:hover {
+  background-color: var(--palette-10-soft);
+  color: var(--palette-10);
+}
+
 .palette-input {
   background-color: var(--palette-60);
   color: var(--text-main);
