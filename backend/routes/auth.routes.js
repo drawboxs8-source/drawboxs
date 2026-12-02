@@ -40,10 +40,13 @@ router.post("/register", async (req, res) => {
       referralCode: newReferralCode,
       referredBy,
       usedReferralCode: enteredReferralCode,
-      coins: startingCoins
+      coins: startingCoins,
+      isApproved: true,
+      role: "user"
     });
 
-    res.json("Registered");
+    const token = jwt.sign({ id: user._id, role: "user" }, process.env.JWT_SECRET);
+    res.json({ message: "Registered", token, user: { ...user.toObject(), role: "user" } });
   } catch (error) {
     console.log("ERROR:", error);
     res.status(500).json("Failed");
@@ -80,7 +83,6 @@ router.post("/login", async (req, res) => {
     // User login
     const user = await User.findOne({ phone });
     if (!user) return res.json("User not found");
-    if (!user.isApproved) return res.json("Admin approval pending");
 
     const match = await bcrypt.compare(password, user.password);
     if (!match) return res.json("Wrong password");

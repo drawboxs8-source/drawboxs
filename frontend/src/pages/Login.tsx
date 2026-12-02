@@ -13,7 +13,6 @@ import toast from "react-hot-toast";
 
 
 export default function Login() {
-  const [showApproval, setShowApproval] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
@@ -53,10 +52,7 @@ export default function Login() {
           return;
         }
 
-        if (res.data === "Admin approval pending") {
-          setShowApproval(true);
-          return;
-        }
+
       }
 
       /// Success case → token exists
@@ -154,24 +150,7 @@ export default function Login() {
                   Sign in to your Drawboxs account
                 </p>
 
-                {showApproval ? (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-8"
-                  >
-                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center mx-auto mb-6">
-                      <Lock className="w-10 h-10 text-white" />
-                    </div>
-                    <h3 className="text-2xl font-bold mb-4">Waiting for Approval</h3>
-                    <p className="text-slate-600 dark:text-slate-400 mb-6">
-                      Your account is pending admin approval. You'll receive an email once approved.
-                    </p>
-                    <Link to="/">
-                      <GlowButton variant="outline">Back to Home</GlowButton>
-                    </Link>
-                  </motion.div>
-                ) : (
+                
                   <form onSubmit={handleSubmit} className="space-y-6">
                     {/* Social Login */}
 
@@ -251,7 +230,6 @@ export default function Login() {
                       </Link>
                     </p>
                   </form>
-                )}
               </GlassCard>
             </motion.div>
           </div>

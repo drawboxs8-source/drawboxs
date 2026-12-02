@@ -20,7 +20,7 @@ exports.register = async (req, res) => {
       password: hash,
       referralCode,
       role: "user",
-      isApproved: false
+      isApproved: true
     });
     
     res.json({ message: "Registered. Waiting for admin approval." });
@@ -37,10 +37,6 @@ exports.login = async (req, res) => {
 
     const ok = await bcrypt.compare(req.body.password, user.password);
     if (!ok) return res.status(400).json("Wrong password");
-
-    if (!user.isApproved && user.role !== 'admin') {
-      return res.status(403).json("Admin approval pending");
-    }
 
     const token = jwt.sign(
       { id: user._id, role: user.role },

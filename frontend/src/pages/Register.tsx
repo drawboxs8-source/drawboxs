@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import toast from 'react-hot-toast';
 import { Lock, User, Phone } from 'lucide-react';
 import Header from '../components/Header';
 import GlassCard from '../components/GlassCard';
@@ -11,7 +12,7 @@ import { Eye, EyeOff } from "lucide-react";
 
 
 export default function Register() {
-  const [showApproval, setShowApproval] = useState(false);
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -30,13 +31,21 @@ export default function Register() {
     e.preventDefault();
 
     try {
-      await API.post("/auth/register", formData);
+      const res = await API.post("/auth/register", formData);
 
-      setShowApproval(true);
-
-    } catch (error) {
+      if (res.data && res.data.token) {
+        localStorage.setItem("token", res.data.token);
+        localStorage.setItem("role", res.data.user?.role || "user");
+        toast.success("Account created successfully! Welcome to Drawboxs.");
+        navigate("/dashboard");
+      } else {
+        toast.success("Account created! Please log in.");
+        navigate("/login");
+      }
+    } catch (error: any) {
       console.log(error);
-      alert("Registration Failed");
+      const msg = error.response?.data?.message || "Registration Failed";
+      toast.error(msg);
     }
   };
 
@@ -60,39 +69,7 @@ export default function Register() {
                   Join Drawboxs and start earning coins today
                 </p>
 
-                {showApproval ? (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-8"
-                  >
-                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center mx-auto mb-6">
-                      <motion.svg
-                        className="w-10 h-10 text-white"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        initial={{ pathLength: 0 }}
-                        animate={{ pathLength: 1 }}
-                        transition={{ duration: 0.5 }}
-                      >
-                        <motion.path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={3}
-                          d="M5 13l4 4L19 7"
-                        />
-                      </motion.svg>
-                    </div>
-                    <h3 className="text-2xl font-bold mb-4">Registration Successful!</h3>
-                    <p className="text-slate-600 dark:text-slate-400 mb-6">
-                      Your account is pending admin approval. You will be notified once your account is activated.
-                    </p>
-                    <Link to="/">
-                      <GlowButton variant="primary">Back to Home</GlowButton>
-                    </Link>
-                  </motion.div>
-                ) : (
+                
                   <form onSubmit={handleSubmit} className="space-y-6">
                     {/* Social Signup */}
 
@@ -203,7 +180,6 @@ export default function Register() {
                       </Link>
                     </p>
                   </form>
-                )}
               </GlassCard>
             </motion.div>
 

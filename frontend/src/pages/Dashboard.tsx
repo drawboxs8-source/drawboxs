@@ -62,13 +62,7 @@ export default function Dashboard() {
       const res = await API.get("/user/me");
       console.log("User Data:", res.data);
 
-      // Check if user is approved
-      if (!res.data.isApproved) {
-        toast.error("Your account is pending admin approval");
-        localStorage.removeItem("token");
-        window.location.href = "/login";
-        return;
-      }
+
 
       setUser(res.data);
     } catch (err) {
