@@ -2,58 +2,64 @@ import { motion } from 'motion/react';
 import { Link } from 'react-router';
 import {
   Upload,
-  Sparkles,
+  Ticket,
   Coins,
   Wallet,
-  Shield,
+  ShieldCheck,
   Zap,
   TrendingUp,
-  Users,
   ChevronDown,
   CheckCircle,
   Mail,
   MapPin,
   Phone,
   Send,
+  Receipt,
+  ArrowRight,
+  CreditCard,
 } from 'lucide-react';
 import Header from '../components/Header';
 import GlassCard from '../components/GlassCard';
 import GlowButton from '../components/GlowButton';
+import LiquidChrome from '../components/LiquidChrome';
+import { useTheme } from '../context/ThemeContext';
 import { useState, FormEvent } from 'react';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { API } from '../services/api';
 
 export default function Landing() {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const [contactData, setContactData] = useState({
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
   });
   const [sendingMessage, setSendingMessage] = useState(false);
 
   const handleContactSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!contactData.name || !contactData.email || !contactData.message) {
-      toast.error("Please fill in the required fields");
+      toast.error('Please fill in the required fields');
       return;
     }
 
     setSendingMessage(true);
-    const toastId = toast.loading("Sending message...");
+    const toastId = toast.loading('Sending message...');
     try {
-      await API.post("/contact/submit", contactData);
+      await API.post('/contact/submit', contactData);
       toast.dismiss(toastId);
-      toast.success("Message sent successfully!");
+      toast.success('Message sent successfully!');
       setContactData({ name: '', email: '', subject: '', message: '' });
     } catch (error) {
       toast.dismiss(toastId);
       const message = axios.isAxiosError(error)
-        ? error.response?.data?.message || "Failed to send message. Please try again later."
-        : "Failed to send message. Please try again later.";
+        ? error.response?.data?.message || 'Failed to send message. Please try again later.'
+        : 'Failed to send message. Please try again later.';
       toast.error(message);
     } finally {
       setSendingMessage(false);
@@ -67,7 +73,7 @@ export default function Landing() {
       description: 'Simply upload your bills and receipts in seconds',
     },
     {
-      icon: Shield,
+      icon: ShieldCheck,
       title: 'Secure & Safe',
       description: 'Your data is encrypted and protected',
     },
@@ -91,10 +97,10 @@ export default function Landing() {
       color: 'from-blue-400 to-cyan-600',
     },
     {
-      icon: Sparkles,
+      icon: Ticket,
       title: 'Scratch Card',
       description: 'Get scratch cards for each upload',
-      color: 'from-purple-400 to-pink-600',
+      color: 'from-cyan-400 to-violet-600',
     },
     {
       icon: Coins,
@@ -111,54 +117,54 @@ export default function Landing() {
   ];
 
   const plans = [
-  {
-    name: "3 Months",
-    price: "₹99",
-    period: "/plan",
-    duration: 3,
-    uploads: "3 bills/day",
-    razorpayLink: "https://rzp.io/rzp/JJ11TXZ",
-    color: "from-cyan-400 to-blue-600",
-    features: [
-      "3 uploads per day",
-      "Scratch cards enabled",
-      "Coin rewards",
-      "Valid for 3 months",
-    ],
-  },
-  {
-    name: "6 Months",
-    icon: Zap,
-    price: "₹159",
-    period: "/plan",
-    duration: 6,
-    uploads: "3 bills/day",
-    razorpayLink: "https://rzp.io/rzp/OoBrREt",
-    color: "from-yellow-400 to-orange-500",
-    popular: true,
-    features: [
-      "3 uploads per day",
-      "Scratch cards enabled",
-      "Coin rewards",
-      "Valid for 6 months",
-    ],
-  },
-  {
-    name: "12 Months",
-    price: "₹199",
-    period: "/plan",
-    duration: 12,
-    uploads: "3 bills/day",
-    razorpayLink: "https://rzp.io/rzp/mUmctex",
-    color: "from-purple-400 to-pink-600",
-    features: [
-      "3 uploads per day",
-      "Scratch cards enabled",
-      "Coin rewards",
-      "Valid for 12 months",
-    ],
-  },
-];
+    {
+      name: '3 Months',
+      price: '₹99',
+      period: '/plan',
+      duration: 3,
+      uploads: '3 bills/day',
+      razorpayLink: 'https://rzp.io/rzp/JJ11TXZ',
+      color: 'from-cyan-400 to-blue-600',
+      features: [
+        '3 uploads per day',
+        'Scratch cards enabled',
+        'Coin rewards',
+        'Valid for 3 months',
+      ],
+    },
+    {
+      name: '6 Months',
+      icon: Zap,
+      price: '₹159',
+      period: '/plan',
+      duration: 6,
+      uploads: '3 bills/day',
+      razorpayLink: 'https://rzp.io/rzp/OoBrREt',
+      color: 'from-yellow-400 to-orange-500',
+      popular: true,
+      features: [
+        '3 uploads per day',
+        'Scratch cards enabled',
+        'Coin rewards',
+        'Valid for 6 months',
+      ],
+    },
+    {
+      name: '12 Months',
+      price: '₹199',
+      period: '/plan',
+      duration: 12,
+      uploads: '3 bills/day',
+      razorpayLink: 'https://rzp.io/rzp/mUmctex',
+      color: 'from-purple-400 to-pink-600',
+      features: [
+        '3 uploads per day',
+        'Scratch cards enabled',
+        'Coin rewards',
+        'Valid for 12 months',
+      ],
+    },
+  ];
 
   const faqs = [
     {
@@ -175,92 +181,142 @@ export default function Landing() {
     },
     {
       question: 'Are there daily limits?',
-      answer: 'Yes, limits depend on your plan. Silver: 5/day, Gold: 15/day, Platinum: 50/day.',
+      answer: 'Yes, daily limits depend on your plan. Check the Pricing page for current plan allowances.',
     },
   ];
 
-  const partners = [
-    'Amazon', 'Flipkart', 'BigBasket', 'Swiggy', 'Zomato', 'DMart'
+  const partners = ['Amazon', 'Flipkart', 'BigBasket', 'Swiggy', 'Zomato', 'DMart'];
+
+  const testimonials = [
+    {
+      initials: 'PS',
+      name: 'Priya Sharma',
+      role: '6 Months Member',
+      text: 'I earn extra money just by uploading my grocery bills. Simple and reliable.',
+    },
+    {
+      initials: 'RV',
+      name: 'Rahul Verma',
+      role: '12 Months Member',
+      text: 'I have earned over ₹5000 in just a month!',
+    },
+    {
+      initials: 'SP',
+      name: 'Sneha Patel',
+      role: '3 Months Member',
+      text: 'Easy to use on my phone. The scratch cards make everyday shopping rewarding.',
+    },
   ];
 
   return (
     <div className="min-h-screen">
       <Header />
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6">
-        <div className="max-w-7xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="inline-block mb-4 px-6 py-2 rounded-full backdrop-blur-xl bg-white/60 dark:bg-slate-900/40 border border-white/20 dark:border-slate-700/50">
-              <span className="text-sm font-semibold bg-gradient-to-r from-cyan-600 to-violet-600 dark:from-cyan-400 dark:to-violet-400 bg-clip-text text-transparent">
-                ✨ Turn Your Bills Into Cash
-              </span>
-            </div>
-
-            <h1 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-slate-900 via-purple-900 to-slate-900 dark:from-white dark:via-purple-200 dark:to-white bg-clip-text text-transparent leading-tight">
-              Drawboxs
-            </h1>
-
-            <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-8 max-w-3xl mx-auto">
-              Earn Coins by Uploading Bills
-            </p>
-
-            <p className="text-lg text-slate-500 dark:text-slate-400 mb-12 max-w-2xl mx-auto">
-              Upload your shopping bills, scratch exciting cards, earn coins, and withdraw real money. Join thousands of users earning daily!
-            </p>
-
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Link to="/register">
-                <GlowButton variant="primary">Get Started Free</GlowButton>
-              </Link>
-              <Link to="/pricing">
-                <GlowButton variant="outline">View Plans</GlowButton>
-              </Link>
-            </div>
-
-            {/* Floating coin animation */}
-            <motion.div
-              className="mt-16 relative"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-            >
-              {[...Array(6)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="absolute w-12 h-12 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 shadow-lg"
-                  style={{
-                    left: `${20 + i * 12}%`,
-                    top: `${Math.sin(i) * 30}px`,
-                  }}
-                  animate={{
-                    y: [0, -20, 0],
-                    rotate: [0, 360],
-                  }}
-                  transition={{
-                    duration: 3 + i * 0.5,
-                    delay: i * 0.2,
-                    repeat: Infinity,
-                  }}
-                >
-                  <Coins className="w-6 h-6 text-white m-auto mt-3" />
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
+      {/* Hero Section: LiquidChrome + Glassmorphism matching the whole website */}
+      <section
+        className="relative overflow-hidden px-4 sm:px-6"
+        style={{
+          minHeight: '88vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          paddingTop: '8rem',
+          paddingBottom: '5rem',
+        }}
+      >
+        {/* Interactive LiquidChrome Shader Backdrop */}
+        <div className="absolute inset-0" style={{ zIndex: 0 }}>
+          <LiquidChrome
+            color={isLight ? '#dbeafe' : '#c4b5fd'}
+            speed={0.2}
+            amplitude={0.3}
+            detail={4}
+            thickness={1}
+            depth={1}
+            roughness={0.25}
+            exposure={isLight ? 1 : 1.05}
+            interactive={true}
+            rippleStrength={1}
+            rippleSize={1}
+            tilt={1}
+            lightMode={isLight}
+          />
         </div>
 
-        <motion.div
-          className="text-center mt-32"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <ChevronDown className="w-8 h-8 mx-auto text-slate-400" />
-        </motion.div>
+        {/* Soft bottom gradient to blend seamlessly into the page background below */}
+        <div
+          className="absolute left-0 right-0 bottom-0 pointer-events-none"
+          style={{
+            zIndex: 1,
+            height: '7rem',
+            background: isLight
+              ? 'linear-gradient(to bottom, transparent, rgba(248, 250, 252, 0.9))'
+              : 'linear-gradient(to bottom, transparent, rgba(15, 23, 42, 0.9))',
+          }}
+        />
+
+        <div className="max-w-4xl mx-auto w-full text-center relative" style={{ zIndex: 10 }}>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            <GlassCard
+              neonBorder
+              className="p-8 md:p-12 shadow-2xl"
+            >
+              <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full backdrop-blur-xl bg-white/60 dark:bg-slate-900/40 border border-white/20 dark:border-slate-700/50">
+                <Receipt className="w-4 h-4 text-cyan-600 dark:text-violet-400" />
+                <span className="text-sm font-semibold bg-gradient-to-r from-cyan-600 to-violet-600 dark:from-cyan-400 dark:to-violet-400 bg-clip-text text-transparent">
+                  Turn Your Bills Into Cash
+                </span>
+              </div>
+
+              <h1 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-slate-900 via-purple-900 to-slate-900 dark:from-white dark:via-purple-200 dark:to-white bg-clip-text text-transparent leading-tight">
+                Drawboxs
+              </h1>
+
+              <p className="text-xl md:text-2xl font-semibold text-slate-600 dark:text-slate-300 mb-4 max-w-3xl mx-auto">
+                Earn Coins by Uploading Bills
+              </p>
+
+              <p className="text-lg text-slate-500 dark:text-slate-400 mb-8 max-w-2xl mx-auto">
+                Upload your shopping bills, scratch cards for instant rewards, earn coins, and withdraw real money straight to your bank.
+              </p>
+
+              <div className="flex flex-wrap gap-4 justify-center mb-8">
+                <Link to="/register">
+                  <GlowButton variant="primary" className="inline-flex items-center gap-2 cursor-pointer">
+                    <span>Get Started Free</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </GlowButton>
+                </Link>
+                <Link to="/pricing">
+                  <GlowButton variant="outline" className="inline-flex items-center gap-2 cursor-pointer">
+                    <CreditCard className="w-4 h-4" />
+                    <span>View Plans</span>
+                  </GlowButton>
+                </Link>
+              </div>
+
+              <div className="flex flex-wrap justify-center gap-3">
+                {[
+                  { icon: Upload, label: 'Upload Receipts' },
+                  { icon: Ticket, label: 'Scratch & Win' },
+                  { icon: Wallet, label: 'Bank Withdrawals' },
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-xl bg-white/60 dark:bg-slate-800/60 border border-white/20 dark:border-slate-700/50 text-sm font-medium text-slate-600 dark:text-slate-300"
+                  >
+                    <item.icon className="w-4 h-4 text-cyan-600 dark:text-violet-400" />
+                    <span>{item.label}</span>
+                  </div>
+                ))}
+              </div>
+            </GlassCard>
+          </motion.div>
+        </div>
       </section>
 
       {/* How It Works */}
@@ -311,7 +367,7 @@ export default function Landing() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-4">Why Choose Drawboxs?</h2>
-            <p className="text-xl text-slate-600 dark:text-slate-400">Premium features for maximum earnings</p>
+            <p className="text-xl text-slate-600 dark:text-slate-400">Built for fast uploads and reliable payouts</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -323,7 +379,7 @@ export default function Landing() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <GlassCard hover neonBorder className="p-8 text-center">
+                <GlassCard hover neonBorder className="p-8 text-center h-full">
                   <feature.icon className="w-12 h-12 mx-auto mb-4 text-cyan-600 dark:text-violet-400" />
                   <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
                   <p className="text-slate-600 dark:text-slate-400">{feature.description}</p>
@@ -362,7 +418,7 @@ export default function Landing() {
                   className={`p-8 relative ${plan.popular ? 'ring-2 ring-violet-500' : ''}`}
                 >
                   {plan.popular && (
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-purple-500 to-pink-600 text-white text-sm font-bold rounded-full">
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-cyan-500 to-violet-600 text-white text-sm font-bold rounded-full">
                       Popular
                     </div>
                   )}
@@ -371,7 +427,7 @@ export default function Landing() {
                     {plan.price}
                   </div>
                   <div className="text-sm text-slate-600 dark:text-slate-400 mb-6">
-                     Coin Multiplier • {plan.uploads}
+                    Coin Multiplier • {plan.uploads}
                   </div>
                   <ul className="space-y-3 mb-8">
                     {plan.features.map((feature, i) => (
@@ -393,61 +449,35 @@ export default function Landing() {
         </div>
       </section>
 
-{/* Partners */}
-<section className="py-20 px-6 overflow-hidden">
-  <div className="max-w-7xl mx-auto text-center">
+      {/* Partners */}
+      <section className="py-20 px-6 overflow-hidden">
+        <div className="max-w-7xl mx-auto text-center">
+          <h3 className="text-xl text-slate-600 dark:text-slate-400 mb-12">
+            Trusted by users from
+          </h3>
 
-    {/* Heading */}
-    <h3 className="text-xl text-slate-600 dark:text-slate-400 mb-12">
-      Trusted by users from
-    </h3>
-
-    {/* Slider Wrapper */}
-    <div className="relative w-full overflow-hidden">
-
-      {/* Moving Row */}
-      <motion.div
-        className="flex gap-8 w-max"
-        animate={{ x: ["0%", "-50%"] }}
-        transition={{
-          duration: 2,
-          ease: "linear",
-          repeat: Infinity,
-        }}
-      >
-
-        {/* Duplicate for seamless loop */}
-        {[...partners, ...partners].map((partner, index) => (
-
-          <div
-            key={index}
-            className="
-              px-8 py-4
-              rounded-2xl
-              backdrop-blur-xl
-              bg-white/40 dark:bg-slate-800/40
-              border border-white/20 dark:border-slate-700/50
-              shadow-lg
-              text-lg font-bold
-              whitespace-nowrap
-              bg-gradient-to-r
-              from-cyan-500 via-violet-500 to-pink-500
-              bg-clip-text text-transparent
-            "
-          >
-            {partner}
+          <div className="relative w-full overflow-hidden">
+            <motion.div
+              className="flex gap-8 w-max"
+              animate={{ x: ['0%', '-50%'] }}
+              transition={{
+                duration: 20,
+                ease: 'linear',
+                repeat: Infinity,
+              }}
+            >
+              {[...partners, ...partners].map((partner, index) => (
+                <div
+                  key={index}
+                  className="px-8 py-4 rounded-2xl backdrop-blur-xl bg-white/40 dark:bg-slate-800/40 border border-white/20 dark:border-slate-700/50 shadow-lg text-lg font-bold whitespace-nowrap bg-gradient-to-r from-cyan-600 to-violet-600 dark:from-cyan-400 dark:to-violet-400 bg-clip-text text-transparent"
+                >
+                  {partner}
+                </div>
+              ))}
+            </motion.div>
           </div>
-
-        ))}
-
-      </motion.div>
-
-    </div>
-
-  </div>
-</section>
-
-
+        </div>
+      </section>
 
       {/* Testimonials */}
       <section className="py-20 px-6">
@@ -459,27 +489,11 @@ export default function Landing() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-4">What Users Say</h2>
-            <p className="text-xl text-slate-600 dark:text-slate-400">Join thousands of happy earners</p>
+            <p className="text-xl text-slate-600 dark:text-slate-400">Join thousands of active earners</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                name: 'Priya Sharma',
-                role: 'Gold Member',
-                text: 'I earn extra money just by uploading my grocery bills. Amazing concept!',
-              },
-              {
-                name: 'Rahul Verma',
-                role: 'Platinum Member',
-                text: 'I have earned over ₹5000 in just a month!',
-              },
-              {
-                name: 'Sneha Patel',
-                role: 'Silver Member',
-                text: 'Simple and easy to use. The scratch cards make it fun!',
-              },
-            ].map((testimonial, index) => (
+            {testimonials.map((testimonial, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
@@ -487,10 +501,10 @@ export default function Landing() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <GlassCard className="p-8">
+                <GlassCard className="p-8 h-full">
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-violet-600 flex items-center justify-center">
-                      <Users className="w-6 h-6 text-white" />
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-violet-600 flex items-center justify-center text-white font-bold text-sm">
+                      {testimonial.initials}
                     </div>
                     <div>
                       <h4 className="font-bold">{testimonial.name}</h4>
@@ -558,11 +572,10 @@ export default function Landing() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-4">Get In Touch</h2>
-            <p className="text-xl text-slate-600 dark:text-slate-400">Let's discuss your next project or opportunity</p>
+            <p className="text-xl text-slate-600 dark:text-slate-400">Questions about plans, rewards, or payouts? Reach out.</p>
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Contact Info */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -579,20 +592,20 @@ export default function Landing() {
                       <div className="text-sm text-slate-500">Email</div>
                       <a
                         href="mailto:drawboxs8@gmail.com"
-                        className="font-medium text-slate-800 transition-colors hover:text-cyan-600 dark:text-slate-200 dark:hover:text-cyan-400"
+                        className="font-medium text-slate-600 dark:text-slate-300 transition-colors hover:text-cyan-600 dark:hover:text-cyan-400"
                       >
                         support@drawboxs.in
                       </a>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-slate-800/50 flex items-center justify-center border border-white/10 dark:border-slate-700/50">
                       <MapPin className="w-6 h-6 text-cyan-500" />
                     </div>
                     <div>
                       <div className="text-sm text-slate-500">Location</div>
-                      <div className="font-medium text-slate-800 dark:text-slate-200">Hyderabad, India</div>
+                      <div className="font-medium text-slate-600 dark:text-slate-300">Hyderabad, India</div>
                     </div>
                   </div>
 
@@ -602,14 +615,13 @@ export default function Landing() {
                     </div>
                     <div>
                       <div className="text-sm text-slate-500">Phone</div>
-                      <div className="font-medium text-slate-800 dark:text-slate-200">Available on request</div>
+                      <div className="font-medium text-slate-600 dark:text-slate-300">Available on request</div>
                     </div>
                   </div>
                 </div>
               </GlassCard>
             </motion.div>
 
-            {/* Contact Form */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -623,7 +635,7 @@ export default function Landing() {
                     value={contactData.name}
                     onChange={(e) => setContactData({ ...contactData, name: e.target.value })}
                     placeholder="Your Name"
-                    className="w-full px-4 py-3 rounded-xl backdrop-blur-xl bg-white/5 dark:bg-black/20 border border-slate-300 dark:border-white/10 outline-none focus:border-cyan-500 transition-colors placeholder:text-slate-500"
+                    className="w-full px-4 py-3 rounded-xl backdrop-blur-xl bg-white/5 dark:bg-black/20 border border-slate-300 dark:border-white/10 outline-none focus:border-cyan-500 transition-colors"
                   />
                   <input
                     type="email"
@@ -631,14 +643,14 @@ export default function Landing() {
                     value={contactData.email}
                     onChange={(e) => setContactData({ ...contactData, email: e.target.value })}
                     placeholder="Your Email"
-                    className="w-full px-4 py-3 rounded-xl backdrop-blur-xl bg-white/5 dark:bg-black/20 border border-slate-300 dark:border-white/10 outline-none focus:border-cyan-500 transition-colors placeholder:text-slate-500"
+                    className="w-full px-4 py-3 rounded-xl backdrop-blur-xl bg-white/5 dark:bg-black/20 border border-slate-300 dark:border-white/10 outline-none focus:border-cyan-500 transition-colors"
                   />
                   <input
                     type="text"
                     value={contactData.subject}
                     onChange={(e) => setContactData({ ...contactData, subject: e.target.value })}
                     placeholder="Subject"
-                    className="w-full px-4 py-3 rounded-xl backdrop-blur-xl bg-white/5 dark:bg-black/20 border border-slate-300 dark:border-white/10 outline-none focus:border-cyan-500 transition-colors placeholder:text-slate-500"
+                    className="w-full px-4 py-3 rounded-xl backdrop-blur-xl bg-white/5 dark:bg-black/20 border border-slate-300 dark:border-white/10 outline-none focus:border-cyan-500 transition-colors"
                   />
                   <textarea
                     required
@@ -646,7 +658,7 @@ export default function Landing() {
                     onChange={(e) => setContactData({ ...contactData, message: e.target.value })}
                     placeholder="Your Message"
                     rows={4}
-                    className="w-full px-4 py-3 rounded-xl backdrop-blur-xl bg-white/5 dark:bg-black/20 border border-slate-300 dark:border-white/10 outline-none focus:border-cyan-500 transition-colors placeholder:text-slate-500 resize-none"
+                    className="w-full px-4 py-3 rounded-xl backdrop-blur-xl bg-white/5 dark:bg-black/20 border border-slate-300 dark:border-white/10 outline-none focus:border-cyan-500 transition-colors resize-none"
                   ></textarea>
                   <GlowButton type="submit" disabled={sendingMessage} className="w-full flex items-center justify-center gap-2">
                     <Send className="w-4 h-4" />
@@ -673,7 +685,10 @@ export default function Landing() {
                 Join Drawboxs today and turn your bills into cash
               </p>
               <Link to="/register">
-                <GlowButton variant="primary">Get Started Now</GlowButton>
+                <GlowButton variant="primary" className="inline-flex items-center gap-2">
+                  <span>Get Started Now</span>
+                  <ArrowRight className="w-4 h-4" />
+                </GlowButton>
               </Link>
             </GlassCard>
           </motion.div>
