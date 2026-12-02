@@ -19,15 +19,16 @@ const RADIUS = 202;
 const SLICE_ANGLE = 45;
 const BETTER_LUCK_TARGET_ROTATION = 90;
 
+// 60% Crisp White / 30% Cool Steel (#e2e8f0, #1e293b) / 10% Royal Blue (#2563eb, #1d4ed8)
 const slices: Slice[] = [
-  { fill: '#ff3d38', title: '2500', subtitle: 'Coins', textColor: '#ffffff' },
-  { fill: '#ffffff', title: 'Better Luck', textColor: '#5d749b', textAngle: 28 },
-  { fill: '#106be2', title: '1000', subtitle: 'Coins', textColor: '#ffffff' },
-  { fill: '#ffffff', title: 'Better Luck', textColor: '#5d749b', textAngle: -28 },
-  { fill: '#7b44ea', title: 'Better Luck', textColor: '#ffffff' },
-  { fill: '#ff870e', title: '3500', subtitle: 'Coins', textColor: '#ffffff' },
-  { fill: '#ffffff', title: 'Better Luck', textColor: '#5d749b', textAngle: -28 },
-  { fill: '#5f35d7', title: '5000', subtitle: 'Coins', textColor: '#ffffff' },
+  { fill: '#2563eb', title: '2500', subtitle: 'Coins', textColor: '#ffffff' },
+  { fill: '#ffffff', title: 'Better Luck', textColor: '#334155', textAngle: 28 },
+  { fill: '#1e293b', title: '1000', subtitle: 'Coins', textColor: '#ffffff' },
+  { fill: '#ffffff', title: 'Better Luck', textColor: '#334155', textAngle: -28 },
+  { fill: '#cbd5e1', title: 'Better Luck', textColor: '#0f172a' },
+  { fill: '#1d4ed8', title: '3500', subtitle: 'Coins', textColor: '#ffffff' },
+  { fill: '#ffffff', title: 'Better Luck', textColor: '#334155', textAngle: -28 },
+  { fill: '#0f172a', title: '5000', subtitle: 'Coins', textColor: '#ffffff' },
 ];
 
 function polarPoint(radius: number, angleDeg: number) {
@@ -42,117 +43,6 @@ function slicePath(startAngle: number, endAngle: number) {
   const start = polarPoint(RADIUS, endAngle);
   const end = polarPoint(RADIUS, startAngle);
   return `M ${CENTER} ${CENTER} L ${start.x} ${start.y} A ${RADIUS} ${RADIUS} 0 0 0 ${end.x} ${end.y} Z`;
-}
-
-function Wheel({ rotation }: { rotation: number }) {
-  return (
-    <div
-      style={{
-        position: 'relative',
-        width: '100%',
-        maxWidth: 650,
-        height: 650,
-        margin: '0 auto',
-      }}
-    >
-      <div
-        style={{
-          position: 'absolute',
-          left: '50%',
-          top: 8,
-          transform: 'translateX(-50%)',
-          width: 0,
-          height: 0,
-          borderLeft: '26px solid transparent',
-          borderRight: '26px solid transparent',
-          borderTop: '58px solid #f7c531',
-          filter: 'drop-shadow(0 10px 14px rgba(214,153,18,0.34))',
-          zIndex: 4,
-        }}
-      />
-
-      <div
-        style={{
-          position: 'absolute',
-          left: '50%',
-          top: 36,
-          transform: 'translateX(-50%)',
-          width: 560,
-          height: 560,
-          borderRadius: '50%',
-          background: '#edf4ff',
-          boxShadow: '0 22px 48px rgba(59,130,246,0.14)',
-        }}
-      />
-
-      <div
-        style={{
-          position: 'absolute',
-          left: '50%',
-          top: 52,
-          transform: `translateX(-50%) rotate(${rotation}deg)`,
-          width: 528,
-          height: 528,
-          borderRadius: '50%',
-          border: '8px solid #c8daf3',
-          background: '#ffffff',
-          transition: `transform ${SPIN_DURATION_MS}ms cubic-bezier(0.16,0.84,0.24,1)`,
-          overflow: 'hidden',
-        }}
-      >
-        <svg viewBox={`0 0 ${SVG_SIZE} ${SVG_SIZE}`} style={{ width: '100%', height: '100%' }}>
-          <defs>
-            <radialGradient id="spin-core" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#ffe98d" />
-              <stop offset="58%" stopColor="#ffb322" />
-              <stop offset="100%" stopColor="#ff7c19" />
-            </radialGradient>
-          </defs>
-
-          {slices.map((slice, index) => {
-            const startAngle = index * SLICE_ANGLE - 22.5;
-            const endAngle = startAngle + SLICE_ANGLE;
-            const midAngle = startAngle + SLICE_ANGLE / 2;
-            const point = polarPoint(156, midAngle);
-            const isBetter = slice.title === 'Better Luck';
-
-            return (
-              <g key={`${slice.title}-${index}`}>
-                <path d={slicePath(startAngle, endAngle)} fill={slice.fill} stroke="#d9e6f8" strokeWidth="3" />
-                <text
-                  x={point.x}
-                  y={point.y}
-                  fill={slice.textColor}
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  fontWeight="800"
-                  fontSize={isBetter ? '18' : '28'}
-                  style={{ paintOrder: 'stroke', stroke: 'rgba(255,255,255,0.12)', strokeWidth: 1 }}
-                  transform={slice.textAngle ? `rotate(${slice.textAngle} ${point.x} ${point.y})` : undefined}
-                >
-                  {isBetter ? (
-                    <>
-                      <tspan x={point.x} dy="-6">Better</tspan>
-                      <tspan x={point.x} dy="20">Luck</tspan>
-                    </>
-                  ) : (
-                    <>
-                      <tspan x={point.x} dy="-5">{slice.title}</tspan>
-                      <tspan x={point.x} dy="24">{slice.subtitle}</tspan>
-                    </>
-                  )}
-                </text>
-              </g>
-            );
-          })}
-
-          <circle cx={CENTER} cy={CENTER} r="82" fill="url(#spin-core)" />
-          <circle cx={CENTER} cy={CENTER} r="28" fill="#ffffff" stroke="#dce8f8" strokeWidth="6" />
-        </svg>
-      </div>
-
-    </div>
-  );
 }
 
 export default function SpinEarn() {
@@ -207,9 +97,7 @@ export default function SpinEarn() {
       setCoins(res.data.coins ?? 0);
       setRotation((prev) => {
         const currentMod = prev % 360;
-        const deltaToTarget =
-          (BETTER_LUCK_TARGET_ROTATION - currentMod + 360) % 360;
-
+        const deltaToTarget = (BETTER_LUCK_TARGET_ROTATION - currentMod + 360) % 360;
         return prev + 360 * 5 + deltaToTarget;
       });
 
@@ -226,7 +114,7 @@ export default function SpinEarn() {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', background: '#eef5ff' }}>
+      <div style={{ minHeight: '100vh', backgroundColor: 'var(--palette-60)' }}>
         <Header />
         <div style={{ minHeight: '75vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div
@@ -234,7 +122,7 @@ export default function SpinEarn() {
               width: 56,
               height: 56,
               borderRadius: '50%',
-              border: '4px solid #06b6d4',
+              border: '4px solid var(--palette-10)',
               borderTopColor: 'transparent',
               animation: 'spin 1s linear infinite',
             }}
@@ -255,15 +143,9 @@ export default function SpinEarn() {
   const wheelInnerSize = isMobile ? 336 : 528;
   const wheelOuterTop = isMobile ? 30 : 36;
   const wheelInnerTop = isMobile ? 44 : 52;
-  const wheelInsetSide = isMobile ? 12 : 0;
   const pointerTop = isMobile ? 10 : 8;
   const pointerSide = isMobile ? 18 : 26;
   const pointerHeight = isMobile ? 40 : 58;
-  const badgeTop = isMobile ? 98 : 142;
-  const badgeRight = isMobile ? -2 : 8;
-  const badgePadding = isMobile ? '10px 14px 12px' : '12px 20px 14px';
-  const badgeMainText = isMobile ? 28 : 40;
-  const badgeSubText = isMobile ? 14 : 18;
   const buttonMaxWidth = isMobile ? 520 : 640;
   const buttonFontSize = isMobile ? 20 : 28;
   const buttonPadding = isMobile ? '18px 22px' : '22px 28px';
@@ -276,17 +158,17 @@ export default function SpinEarn() {
   const resultCircleSize = isMobile ? 58 : 70;
 
   return (
-    <div style={{ minHeight: '100vh', background: '#eef5ff', paddingBottom: 64 }}>
+    <div style={{ minHeight: '100vh', backgroundColor: 'var(--palette-60)', paddingBottom: 64 }}>
       <Header />
 
       <main style={{ padding: isMobile ? '24px 10px 0' : '36px 16px 0' }}>
         <section
+          className="palette-glass"
           style={{
             maxWidth: cardMaxWidth,
             margin: '0 auto',
-            background: '#ffffff',
             borderRadius: isMobile ? 36 : 54,
-            boxShadow: '0 34px 80px rgba(30,64,175,0.12)',
+            boxShadow: '0 34px 80px rgba(15, 23, 42, 0.12)',
             padding: cardPadding,
           }}
         >
@@ -295,19 +177,18 @@ export default function SpinEarn() {
               maxWidth: pillMaxWidth,
               margin: '0 auto',
               borderRadius: 999,
-              border: '1px solid #d5e3f7',
-              background: '#d9e9fe',
+              border: '1px solid var(--palette-10-border)',
+              backgroundColor: 'var(--palette-10-soft)',
               padding: pillPadding,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.65)',
             }}
           >
-            <span style={{ fontSize: coinFontSize, fontWeight: 900, color: '#214f8f' }}>
+            <span style={{ fontSize: coinFontSize, fontWeight: 900, color: 'var(--text-main)' }}>
               Your Coins: {coins}
             </span>
-            <Coins size={isMobile ? 30 : 38} color="#ffbe1a" style={{ marginLeft: 12 }} />
+            <Coins size={isMobile ? 30 : 38} color="#2563eb" style={{ marginLeft: 12 }} />
           </div>
 
           <div
@@ -336,8 +217,8 @@ export default function SpinEarn() {
                   height: 0,
                   borderLeft: `${pointerSide}px solid transparent`,
                   borderRight: `${pointerSide}px solid transparent`,
-                  borderTop: `${pointerHeight}px solid #f7c531`,
-                  filter: 'drop-shadow(0 10px 14px rgba(214,153,18,0.34))',
+                  borderTop: `${pointerHeight}px solid #2563eb`,
+                  filter: 'drop-shadow(0 10px 14px rgba(37, 99, 235, 0.34))',
                   zIndex: 4,
                 }}
               />
@@ -351,8 +232,8 @@ export default function SpinEarn() {
                   width: wheelOuterSize,
                   height: wheelOuterSize,
                   borderRadius: '50%',
-                  background: '#edf4ff',
-                  boxShadow: '0 22px 48px rgba(59,130,246,0.14)',
+                  background: 'var(--palette-30)',
+                  boxShadow: '0 22px 48px rgba(37, 99, 235, 0.14)',
                 }}
               />
 
@@ -365,7 +246,7 @@ export default function SpinEarn() {
                   width: wheelInnerSize,
                   height: wheelInnerSize,
                   borderRadius: '50%',
-                  border: isMobile ? '6px solid #c8daf3' : '8px solid #c8daf3',
+                  border: isMobile ? '6px solid var(--palette-30-border)' : '8px solid var(--palette-30-border)',
                   background: '#ffffff',
                   transition: `transform ${SPIN_DURATION_MS}ms cubic-bezier(0.16,0.84,0.24,1)`,
                   overflow: 'hidden',
@@ -374,9 +255,9 @@ export default function SpinEarn() {
                 <svg viewBox={`0 0 ${SVG_SIZE} ${SVG_SIZE}`} style={{ width: '100%', height: '100%' }}>
                   <defs>
                     <radialGradient id="spin-core" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#ffe98d" />
-                      <stop offset="58%" stopColor="#ffb322" />
-                      <stop offset="100%" stopColor="#ff7c19" />
+                      <stop offset="0%" stopColor="#60a5fa" />
+                      <stop offset="58%" stopColor="#2563eb" />
+                      <stop offset="100%" stopColor="#1d4ed8" />
                     </radialGradient>
                   </defs>
 
@@ -384,12 +265,12 @@ export default function SpinEarn() {
                     const startAngle = index * SLICE_ANGLE - 22.5;
                     const endAngle = startAngle + SLICE_ANGLE;
                     const midAngle = startAngle + SLICE_ANGLE / 2;
-                    const point = polarPoint(isMobile ? 156 : 156, midAngle);
+                    const point = polarPoint(156, midAngle);
                     const isBetter = slice.title === 'Better Luck';
 
                     return (
                       <g key={`${slice.title}-${index}`}>
-                        <path d={slicePath(startAngle, endAngle)} fill={slice.fill} stroke="#d9e6f8" strokeWidth="3" />
+                        <path d={slicePath(startAngle, endAngle)} fill={slice.fill} stroke="#cbd5e1" strokeWidth="3" />
                         <text
                           x={point.x}
                           y={point.y}
@@ -418,7 +299,7 @@ export default function SpinEarn() {
                   })}
 
                   <circle cx={CENTER} cy={CENTER} r={isMobile ? 72 : 82} fill="url(#spin-core)" />
-                  <circle cx={CENTER} cy={CENTER} r={isMobile ? 24 : 28} fill="#ffffff" stroke="#dce8f8" strokeWidth="6" />
+                  <circle cx={CENTER} cy={CENTER} r={isMobile ? 24 : 28} fill="#ffffff" stroke="#cbd5e1" strokeWidth="6" />
                 </svg>
               </div>
             </div>
@@ -427,19 +308,16 @@ export default function SpinEarn() {
           <button
             onClick={handleSpin}
             disabled={spinning || !planPurchased}
+            className="palette-btn-primary"
             style={{
               display: 'block',
               width: '100%',
               maxWidth: buttonMaxWidth,
               margin: `${buttonMarginTop} auto 0`,
-              border: 'none',
               borderRadius: 999,
               padding: buttonPadding,
               fontSize: buttonFontSize,
               fontWeight: 900,
-              color: '#ffffff',
-              background: 'linear-gradient(180deg, #31beff 0%, #2244ff 100%)',
-              boxShadow: 'inset 0 4px 0 rgba(255,255,255,0.36), 0 8px 0 #173fd0, 0 18px 24px rgba(37,99,235,0.22)',
               cursor: spinning || !planPurchased ? 'not-allowed' : 'pointer',
               opacity: spinning || !planPurchased ? 0.65 : 1,
             }}
@@ -456,7 +334,7 @@ export default function SpinEarn() {
               textAlign: 'center',
               fontSize: helperTextSize,
               fontWeight: 700,
-              color: '#506b94',
+              color: 'var(--text-sub)',
               paddingInline: isMobile ? 12 : 0,
             }}
           >
@@ -469,9 +347,9 @@ export default function SpinEarn() {
                 maxWidth: 640,
                 margin: '16px auto 0',
                 borderRadius: 18,
-                border: '1px solid #fcd34d',
-                background: '#fef3c7',
-                color: '#92400e',
+                border: '1px solid var(--palette-10-border)',
+                backgroundColor: 'var(--palette-10-soft)',
+                color: 'var(--palette-10)',
                 textAlign: 'center',
                 padding: '12px 16px',
                 fontWeight: 700,
@@ -486,17 +364,16 @@ export default function SpinEarn() {
               style={{
                 maxWidth: 760,
                 margin: isMobile ? '24px auto 0' : '34px auto 0',
-                borderTop: '1px solid #e6edf8',
+                borderTop: '1px solid var(--palette-30-border)',
                 paddingTop: isMobile ? 20 : 28,
               }}
             >
               <div
                 style={{
                   borderRadius: isMobile ? 24 : 32,
-                  border: '1px solid #e3eaf4',
-                  background: '#ffffff',
+                  border: '1px solid var(--palette-30-border)',
+                  backgroundColor: 'var(--palette-60)',
                   padding: resultBoxPadding,
-                  boxShadow: '0 16px 24px rgba(15,23,42,0.08)',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: resultGap }}>
@@ -505,17 +382,17 @@ export default function SpinEarn() {
                       width: resultCircleSize,
                       height: resultCircleSize,
                       borderRadius: '50%',
-                      background: '#e8eef7',
+                      backgroundColor: 'var(--palette-30)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: '#70829d',
+                      color: 'var(--palette-10)',
                       flexShrink: 0,
                     }}
                   >
                     <Frown size={resultIconSize} />
                   </div>
-                  <div style={{ fontSize: resultFontSize, fontWeight: 900, color: '#304764' }}>
+                  <div style={{ fontSize: resultFontSize, fontWeight: 900, color: 'var(--text-main)' }}>
                     {result}
                   </div>
                 </div>

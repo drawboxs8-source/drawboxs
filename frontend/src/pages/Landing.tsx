@@ -94,25 +94,25 @@ export default function Landing() {
       icon: Upload,
       title: 'Upload Bills',
       description: 'Upload your shopping bills or receipts',
-      color: 'from-blue-400 to-cyan-600',
+      accent: false,
     },
     {
       icon: Ticket,
       title: 'Scratch Card',
       description: 'Get scratch cards for each upload',
-      color: 'from-cyan-400 to-violet-600',
+      accent: true,
     },
     {
       icon: Coins,
       title: 'Earn Coins',
       description: 'Win coins from scratch cards',
-      color: 'from-yellow-400 to-orange-600',
+      accent: false,
     },
     {
       icon: Wallet,
       title: 'Withdraw',
       description: 'Convert coins to money and withdraw',
-      color: 'from-green-400 to-emerald-600',
+      accent: true,
     },
   ];
 
@@ -123,8 +123,6 @@ export default function Landing() {
       period: '/plan',
       duration: 3,
       uploads: '3 bills/day',
-      razorpayLink: 'https://rzp.io/rzp/JJ11TXZ',
-      color: 'from-cyan-400 to-blue-600',
       features: [
         '3 uploads per day',
         'Scratch cards enabled',
@@ -139,8 +137,6 @@ export default function Landing() {
       period: '/plan',
       duration: 6,
       uploads: '3 bills/day',
-      razorpayLink: 'https://rzp.io/rzp/OoBrREt',
-      color: 'from-yellow-400 to-orange-500',
       popular: true,
       features: [
         '3 uploads per day',
@@ -155,8 +151,6 @@ export default function Landing() {
       period: '/plan',
       duration: 12,
       uploads: '3 bills/day',
-      razorpayLink: 'https://rzp.io/rzp/mUmctex',
-      color: 'from-purple-400 to-pink-600',
       features: [
         '3 uploads per day',
         'Scratch cards enabled',
@@ -209,10 +203,10 @@ export default function Landing() {
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen" style={{ color: 'var(--text-main)' }}>
       <Header />
 
-      {/* Hero Section: LiquidChrome + Translucent Glassmorphism matching the whole website */}
+      {/* Hero Section: LiquidChrome + Cool Steel Glassmorphism + Royal Blue CTA */}
       <section
         className="relative overflow-hidden px-4 sm:px-6"
         style={{
@@ -224,7 +218,6 @@ export default function Landing() {
           paddingBottom: '5rem',
         }}
       >
-        {/* Interactive LiquidChrome Shader Backdrop with seamless bottom fade */}
         <div
           className="absolute inset-0"
           style={{
@@ -234,7 +227,7 @@ export default function Landing() {
           }}
         >
           <LiquidChrome
-            color={isLight ? '#a5b4fc' : '#c4b5fd'}
+            color={isLight ? '#93c5fd' : '#60a5fa'}
             speed={0.2}
             amplitude={0.3}
             detail={4}
@@ -259,67 +252,58 @@ export default function Landing() {
             <div
               className="p-8 md:p-12 rounded-3xl"
               style={{
-                background: isLight
-                  ? 'rgba(255, 255, 255, 0.34)'
-                  : 'rgba(15, 23, 42, 0.42)',
-                backdropFilter: 'blur(14px) saturate(140%)',
-                WebkitBackdropFilter: 'blur(14px) saturate(140%)',
+                background: isLight ? 'rgba(241, 245, 249, 0.42)' : 'rgba(20, 27, 41, 0.48)',
+                backdropFilter: 'blur(16px) saturate(140%)',
+                WebkitBackdropFilter: 'blur(16px) saturate(140%)',
                 border: isLight
-                  ? '1px solid rgba(255, 255, 255, 0.58)'
-                  : '1px solid rgba(255, 255, 255, 0.16)',
+                  ? '1px solid rgba(255, 255, 255, 0.65)'
+                  : '1px solid rgba(148, 163, 184, 0.22)',
                 boxShadow: isLight
-                  ? '0 24px 64px -16px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.72)'
+                  ? '0 24px 64px -16px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.75)'
                   : '0 24px 64px -16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
               }}
             >
               <div
                 className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full"
                 style={{
-                  background: isLight ? 'rgba(255, 255, 255, 0.58)' : 'rgba(15, 23, 42, 0.55)',
-                  border: isLight ? '1px solid rgba(255, 255, 255, 0.75)' : '1px solid rgba(255, 255, 255, 0.16)',
+                  background: isLight ? 'rgba(255, 255, 255, 0.7)' : 'rgba(11, 15, 23, 0.6)',
+                  border: '1px solid var(--palette-10-border)',
                   backdropFilter: 'blur(10px)',
                 }}
               >
-                <Receipt className="w-4 h-4 text-cyan-600 dark:text-violet-400" />
-                <span className="text-sm font-semibold bg-gradient-to-r from-cyan-600 to-violet-600 dark:from-cyan-400 dark:to-violet-400 bg-clip-text text-transparent">
+                <Receipt className="w-4 h-4" style={{ color: 'var(--palette-10)' }} />
+                <span className="text-sm font-semibold" style={{ color: 'var(--palette-10)' }}>
                   Turn Your Bills Into Cash
                 </span>
               </div>
 
-              <h1 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-slate-900 via-purple-900 to-slate-900 dark:from-white dark:via-purple-200 dark:to-white bg-clip-text text-transparent leading-tight">
+              <h1 className="text-6xl md:text-8xl mb-6 leading-tight brand-curly">
                 Drawboxs
               </h1>
 
               <p
                 className="text-xl md:text-2xl font-semibold mb-4 max-w-3xl mx-auto"
-                style={{ color: isLight ? '#1e293b' : '#f1f5f9' }}
+                style={{ color: 'var(--text-main)' }}
               >
                 Earn Coins by Uploading Bills
               </p>
 
               <p
                 className="text-lg mb-8 max-w-2xl mx-auto"
-                style={{ color: isLight ? '#334155' : '#cbd5e1' }}
+                style={{ color: 'var(--text-sub)' }}
               >
                 Upload your shopping bills, scratch cards for instant rewards, earn coins, and withdraw real money straight to your bank.
               </p>
 
               <div className="flex flex-wrap gap-4 justify-center mb-8">
                 <Link to="/register">
-                  <GlowButton variant="primary" className="inline-flex items-center gap-2 cursor-pointer">
+                  <GlowButton variant="primary" className="inline-flex items-center gap-2">
                     <span>Get Started Free</span>
                     <ArrowRight className="w-4 h-4" />
                   </GlowButton>
                 </Link>
                 <Link to="/pricing">
-                  <GlowButton
-                    variant="outline"
-                    className="inline-flex items-center gap-2 cursor-pointer"
-                    style={{
-                      backgroundColor: isLight ? 'rgba(255, 255, 255, 0.5)' : 'rgba(15, 23, 42, 0.45)',
-                      backdropFilter: 'blur(10px)',
-                    }}
-                  >
+                  <GlowButton variant="outline" className="inline-flex items-center gap-2">
                     <CreditCard className="w-4 h-4" />
                     <span>View Plans</span>
                   </GlowButton>
@@ -336,13 +320,13 @@ export default function Landing() {
                     key={idx}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium"
                     style={{
-                      background: isLight ? 'rgba(255, 255, 255, 0.56)' : 'rgba(15, 23, 42, 0.5)',
-                      border: isLight ? '1px solid rgba(255, 255, 255, 0.72)' : '1px solid rgba(255, 255, 255, 0.14)',
-                      color: isLight ? '#1e293b' : '#e2e8f0',
+                      background: isLight ? 'rgba(255, 255, 255, 0.72)' : 'rgba(11, 15, 23, 0.55)',
+                      border: '1px solid var(--palette-30-border)',
+                      color: 'var(--text-sub)',
                       backdropFilter: 'blur(10px)',
                     }}
                   >
-                    <item.icon className="w-4 h-4 text-cyan-600 dark:text-violet-400" />
+                    <item.icon className="w-4 h-4" style={{ color: 'var(--palette-10)' }} />
                     <span>{item.label}</span>
                   </div>
                 ))}
@@ -361,8 +345,12 @@ export default function Landing() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">How It Works</h2>
-            <p className="text-xl text-slate-600 dark:text-slate-400">Four simple steps to start earning</p>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: 'var(--text-main)' }}>
+              How It Works
+            </h2>
+            <p className="text-xl" style={{ color: 'var(--text-muted)' }}>
+              Four simple steps to start earning
+            </p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -375,14 +363,23 @@ export default function Landing() {
                 transition={{ delay: index * 0.1 }}
               >
                 <GlassCard hover className="p-8 text-center h-full">
-                  <div className={`w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br ${step.color} flex items-center justify-center shadow-lg`}>
-                    <step.icon className="w-10 h-10 text-white" />
+                  <div
+                    className="w-20 h-20 mx-auto mb-6 rounded-2xl flex items-center justify-center shadow-lg"
+                    style={{
+                      backgroundColor: step.accent ? 'var(--palette-10)' : 'var(--palette-60)',
+                      border: step.accent ? 'none' : '1px solid var(--palette-30-border)',
+                      color: step.accent ? '#ffffff' : 'var(--palette-10)',
+                    }}
+                  >
+                    <step.icon className="w-10 h-10" />
                   </div>
-                  <div className="mb-4 text-4xl font-bold text-slate-300 dark:text-slate-700">
+                  <div className="mb-4 text-4xl font-bold" style={{ color: 'var(--palette-30-border)' }}>
                     {index + 1}
                   </div>
-                  <h3 className="text-xl font-bold mb-3">{step.title}</h3>
-                  <p className="text-slate-600 dark:text-slate-400">{step.description}</p>
+                  <h3 className="text-xl font-bold mb-3" style={{ color: 'var(--text-main)' }}>
+                    {step.title}
+                  </h3>
+                  <p style={{ color: 'var(--text-muted)' }}>{step.description}</p>
                 </GlassCard>
               </motion.div>
             ))}
@@ -399,8 +396,12 @@ export default function Landing() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">Why Choose Drawboxs?</h2>
-            <p className="text-xl text-slate-600 dark:text-slate-400">Built for fast uploads and reliable payouts</p>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: 'var(--text-main)' }}>
+              Why Choose Drawboxs?
+            </h2>
+            <p className="text-xl" style={{ color: 'var(--text-muted)' }}>
+              Built for fast uploads and reliable payouts
+            </p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -413,9 +414,11 @@ export default function Landing() {
                 transition={{ delay: index * 0.1 }}
               >
                 <GlassCard hover neonBorder className="p-8 text-center h-full">
-                  <feature.icon className="w-12 h-12 mx-auto mb-4 text-cyan-600 dark:text-violet-400" />
-                  <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
-                  <p className="text-slate-600 dark:text-slate-400">{feature.description}</p>
+                  <feature.icon className="w-12 h-12 mx-auto mb-4" style={{ color: 'var(--palette-10)' }} />
+                  <h3 className="text-xl font-bold mb-3" style={{ color: 'var(--text-main)' }}>
+                    {feature.title}
+                  </h3>
+                  <p style={{ color: 'var(--text-muted)' }}>{feature.description}</p>
                 </GlassCard>
               </motion.div>
             ))}
@@ -432,8 +435,12 @@ export default function Landing() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">Choose Your Plan</h2>
-            <p className="text-xl text-slate-600 dark:text-slate-400">Unlock higher earnings with premium plans</p>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: 'var(--text-main)' }}>
+              Choose Your Plan
+            </h2>
+            <p className="text-xl" style={{ color: 'var(--text-muted)' }}>
+              Unlock higher earnings with premium plans
+            </p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -448,25 +455,30 @@ export default function Landing() {
                 <GlassCard
                   hover
                   neonBorder={plan.popular}
-                  className={`p-8 relative ${plan.popular ? 'ring-2 ring-violet-500' : ''}`}
+                  className="p-8 relative"
                 >
                   {plan.popular && (
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-cyan-500 to-violet-600 text-white text-sm font-bold rounded-full">
+                    <div
+                      className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 text-white text-sm font-bold rounded-full"
+                      style={{ backgroundColor: 'var(--palette-10)' }}
+                    >
                       Popular
                     </div>
                   )}
-                  <h3 className="text-2xl font-bold mb-2">{plan.name}</h3>
-                  <div className="text-4xl font-bold mb-4 bg-gradient-to-r from-cyan-600 to-violet-600 dark:from-cyan-400 dark:to-violet-400 bg-clip-text text-transparent">
+                  <h3 className="text-2xl font-bold mb-2" style={{ color: 'var(--text-main)' }}>
+                    {plan.name}
+                  </h3>
+                  <div className="text-4xl font-bold mb-4" style={{ color: 'var(--palette-10)' }}>
                     {plan.price}
                   </div>
-                  <div className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                  <div className="text-sm mb-6" style={{ color: 'var(--text-muted)' }}>
                     Coin Multiplier • {plan.uploads}
                   </div>
                   <ul className="space-y-3 mb-8">
                     {plan.features.map((feature, i) => (
                       <li key={i} className="flex items-center gap-2">
-                        <CheckCircle className="w-5 h-5 text-green-500" />
-                        <span className="text-slate-600 dark:text-slate-400">{feature}</span>
+                        <CheckCircle className="w-5 h-5" style={{ color: 'var(--palette-10)' }} />
+                        <span style={{ color: 'var(--text-sub)' }}>{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -485,7 +497,7 @@ export default function Landing() {
       {/* Partners */}
       <section className="py-20 px-6 overflow-hidden">
         <div className="max-w-7xl mx-auto text-center">
-          <h3 className="text-xl text-slate-600 dark:text-slate-400 mb-12">
+          <h3 className="text-xl mb-12" style={{ color: 'var(--text-muted)' }}>
             Trusted by users from
           </h3>
 
@@ -502,7 +514,8 @@ export default function Landing() {
               {[...partners, ...partners].map((partner, index) => (
                 <div
                   key={index}
-                  className="px-8 py-4 rounded-2xl backdrop-blur-xl bg-white/40 dark:bg-slate-800/40 border border-white/20 dark:border-slate-700/50 shadow-lg text-lg font-bold whitespace-nowrap bg-gradient-to-r from-cyan-600 to-violet-600 dark:from-cyan-400 dark:to-violet-400 bg-clip-text text-transparent"
+                  className="px-8 py-4 rounded-2xl palette-glass shadow-lg text-lg font-bold whitespace-nowrap"
+                  style={{ color: 'var(--palette-10)' }}
                 >
                   {partner}
                 </div>
@@ -521,8 +534,12 @@ export default function Landing() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">What Users Say</h2>
-            <p className="text-xl text-slate-600 dark:text-slate-400">Join thousands of active earners</p>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: 'var(--text-main)' }}>
+              What Users Say
+            </h2>
+            <p className="text-xl" style={{ color: 'var(--text-muted)' }}>
+              Join thousands of active earners
+            </p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -536,15 +553,18 @@ export default function Landing() {
               >
                 <GlassCard className="p-8 h-full">
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-violet-600 flex items-center justify-center text-white font-bold text-sm">
+                    <div
+                      className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-sm"
+                      style={{ backgroundColor: 'var(--palette-10)' }}
+                    >
                       {testimonial.initials}
                     </div>
                     <div>
-                      <h4 className="font-bold">{testimonial.name}</h4>
-                      <p className="text-sm text-slate-500">{testimonial.role}</p>
+                      <h4 className="font-bold" style={{ color: 'var(--text-main)' }}>{testimonial.name}</h4>
+                      <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{testimonial.role}</p>
                     </div>
                   </div>
-                  <p className="text-slate-600 dark:text-slate-400">{testimonial.text}</p>
+                  <p style={{ color: 'var(--text-sub)' }}>{testimonial.text}</p>
                 </GlassCard>
               </motion.div>
             ))}
@@ -561,7 +581,9 @@ export default function Landing() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">Frequently Asked Questions</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: 'var(--text-main)' }}>
+              Frequently Asked Questions
+            </h2>
           </motion.div>
 
           <div className="space-y-4">
@@ -576,15 +598,17 @@ export default function Landing() {
                 <GlassCard className="overflow-hidden">
                   <button
                     onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                    className="w-full p-6 text-left flex justify-between items-center hover:bg-white/20 dark:hover:bg-slate-800/20 transition-colors"
+                    className="w-full p-6 text-left flex justify-between items-center transition-colors cursor-pointer"
+                    style={{ color: 'var(--text-main)' }}
                   >
                     <span className="font-bold text-lg">{faq.question}</span>
                     <ChevronDown
                       className={`w-5 h-5 transition-transform ${openFaq === index ? 'rotate-180' : ''}`}
+                      style={{ color: 'var(--palette-10)' }}
                     />
                   </button>
                   {openFaq === index && (
-                    <div className="px-6 pb-6 text-slate-600 dark:text-slate-400">
+                    <div className="px-6 pb-6" style={{ color: 'var(--text-sub)' }}>
                       {faq.answer}
                     </div>
                   )}
@@ -604,8 +628,12 @@ export default function Landing() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">Get In Touch</h2>
-            <p className="text-xl text-slate-600 dark:text-slate-400">Questions about plans, rewards, or payouts? Reach out.</p>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: 'var(--text-main)' }}>
+              Get In Touch
+            </h2>
+            <p className="text-xl" style={{ color: 'var(--text-muted)' }}>
+              Questions about plans, rewards, or payouts? Reach out.
+            </p>
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -615,17 +643,26 @@ export default function Landing() {
               viewport={{ once: true }}
             >
               <GlassCard className="p-8 h-full">
-                <h3 className="text-2xl font-bold mb-8">Contact Information</h3>
+                <h3 className="text-2xl font-bold mb-8" style={{ color: 'var(--text-main)' }}>
+                  Contact Information
+                </h3>
                 <div className="space-y-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-slate-800/50 flex items-center justify-center border border-white/10 dark:border-slate-700/50">
-                      <Mail className="w-6 h-6 text-blue-500" />
+                    <div
+                      className="w-12 h-12 rounded-xl flex items-center justify-center"
+                      style={{
+                        backgroundColor: 'var(--palette-10-soft)',
+                        border: '1px solid var(--palette-10-border)',
+                      }}
+                    >
+                      <Mail className="w-6 h-6" style={{ color: 'var(--palette-10)' }} />
                     </div>
                     <div>
-                      <div className="text-sm text-slate-500">Email</div>
+                      <div className="text-sm" style={{ color: 'var(--text-muted)' }}>Email</div>
                       <a
                         href="mailto:drawboxs8@gmail.com"
-                        className="font-medium text-slate-600 dark:text-slate-300 transition-colors hover:text-cyan-600 dark:hover:text-cyan-400"
+                        className="font-medium"
+                        style={{ color: 'var(--text-main)' }}
                       >
                         support@drawboxs.in
                       </a>
@@ -633,22 +670,34 @@ export default function Landing() {
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-slate-800/50 flex items-center justify-center border border-white/10 dark:border-slate-700/50">
-                      <MapPin className="w-6 h-6 text-cyan-500" />
+                    <div
+                      className="w-12 h-12 rounded-xl flex items-center justify-center"
+                      style={{
+                        backgroundColor: 'var(--palette-10-soft)',
+                        border: '1px solid var(--palette-10-border)',
+                      }}
+                    >
+                      <MapPin className="w-6 h-6" style={{ color: 'var(--palette-10)' }} />
                     </div>
                     <div>
-                      <div className="text-sm text-slate-500">Location</div>
-                      <div className="font-medium text-slate-600 dark:text-slate-300">Hyderabad, India</div>
+                      <div className="text-sm" style={{ color: 'var(--text-muted)' }}>Location</div>
+                      <div className="font-medium" style={{ color: 'var(--text-main)' }}>Hyderabad, India</div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-slate-800/50 flex items-center justify-center border border-white/10 dark:border-slate-700/50">
-                      <Phone className="w-6 h-6 text-green-500" />
+                    <div
+                      className="w-12 h-12 rounded-xl flex items-center justify-center"
+                      style={{
+                        backgroundColor: 'var(--palette-10-soft)',
+                        border: '1px solid var(--palette-10-border)',
+                      }}
+                    >
+                      <Phone className="w-6 h-6" style={{ color: 'var(--palette-10)' }} />
                     </div>
                     <div>
-                      <div className="text-sm text-slate-500">Phone</div>
-                      <div className="font-medium text-slate-600 dark:text-slate-300">Available on request</div>
+                      <div className="text-sm" style={{ color: 'var(--text-muted)' }}>Phone</div>
+                      <div className="font-medium" style={{ color: 'var(--text-main)' }}>Available on request</div>
                     </div>
                   </div>
                 </div>
@@ -668,7 +717,7 @@ export default function Landing() {
                     value={contactData.name}
                     onChange={(e) => setContactData({ ...contactData, name: e.target.value })}
                     placeholder="Your Name"
-                    className="w-full px-4 py-3 rounded-xl backdrop-blur-xl bg-white/5 dark:bg-black/20 border border-slate-300 dark:border-white/10 outline-none focus:border-cyan-500 transition-colors"
+                    className="w-full px-4 py-3 rounded-xl palette-input"
                   />
                   <input
                     type="email"
@@ -676,14 +725,14 @@ export default function Landing() {
                     value={contactData.email}
                     onChange={(e) => setContactData({ ...contactData, email: e.target.value })}
                     placeholder="Your Email"
-                    className="w-full px-4 py-3 rounded-xl backdrop-blur-xl bg-white/5 dark:bg-black/20 border border-slate-300 dark:border-white/10 outline-none focus:border-cyan-500 transition-colors"
+                    className="w-full px-4 py-3 rounded-xl palette-input"
                   />
                   <input
                     type="text"
                     value={contactData.subject}
                     onChange={(e) => setContactData({ ...contactData, subject: e.target.value })}
                     placeholder="Subject"
-                    className="w-full px-4 py-3 rounded-xl backdrop-blur-xl bg-white/5 dark:bg-black/20 border border-slate-300 dark:border-white/10 outline-none focus:border-cyan-500 transition-colors"
+                    className="w-full px-4 py-3 rounded-xl palette-input"
                   />
                   <textarea
                     required
@@ -691,7 +740,7 @@ export default function Landing() {
                     onChange={(e) => setContactData({ ...contactData, message: e.target.value })}
                     placeholder="Your Message"
                     rows={4}
-                    className="w-full px-4 py-3 rounded-xl backdrop-blur-xl bg-white/5 dark:bg-black/20 border border-slate-300 dark:border-white/10 outline-none focus:border-cyan-500 transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-xl palette-input resize-none"
                   ></textarea>
                   <GlowButton type="submit" disabled={sendingMessage} className="w-full flex items-center justify-center gap-2">
                     <Send className="w-4 h-4" />
@@ -708,13 +757,15 @@ export default function Landing() {
       <section className="py-20 px-6">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
           >
             <GlassCard neonBorder className="p-12 text-center">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">Ready to Start Earning?</h2>
-              <p className="text-xl text-slate-600 dark:text-slate-400 mb-8">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ color: 'var(--text-main)' }}>
+                Ready to Start Earning?
+              </h2>
+              <p className="text-xl mb-8" style={{ color: 'var(--text-sub)' }}>
                 Join Drawboxs today and turn your bills into cash
               </p>
               <Link to="/register">
@@ -729,39 +780,39 @@ export default function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 border-t border-white/20 dark:border-slate-700/50">
+      <footer className="py-12 px-6" style={{ borderTop: '1px solid var(--palette-30-border)' }}>
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div>
-              <h4 className="font-bold mb-4">Drawboxs</h4>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
+              <h4 className="font-bold mb-4" style={{ color: 'var(--text-main)' }}>Drawboxs</h4>
+              <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
                 Earn coins by uploading bills
               </p>
             </div>
             <div>
-              <h4 className="font-bold mb-4">Product</h4>
-              <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                <li><Link to="/pricing" className="hover:text-cyan-600">Pricing</Link></li>
-                <li><Link to="/dashboard" className="hover:text-cyan-600">Dashboard</Link></li>
+              <h4 className="font-bold mb-4" style={{ color: 'var(--text-main)' }}>Product</h4>
+              <ul className="space-y-2 text-sm" style={{ color: 'var(--text-sub)' }}>
+                <li><Link to="/pricing" className="hover:underline">Pricing</Link></li>
+                <li><Link to="/dashboard" className="hover:underline">Dashboard</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-bold mb-4">Company</h4>
-              <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                <li><a href="#" className="hover:text-cyan-600">About</a></li>
-                <li><a href="#" className="hover:text-cyan-600">Contact</a></li>
+              <h4 className="font-bold mb-4" style={{ color: 'var(--text-main)' }}>Company</h4>
+              <ul className="space-y-2 text-sm" style={{ color: 'var(--text-sub)' }}>
+                <li><a href="#" className="hover:underline">About</a></li>
+                <li><a href="#" className="hover:underline">Contact</a></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-bold mb-4">Legal</h4>
-              <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                <li><Link to="/privacy-policy" className="hover:text-cyan-600">Privacy Policy</Link></li>
-                <li><Link to="/terms-and-conditions" className="hover:text-cyan-600">Terms & Conditions</Link></li>
-                <li><Link to="/disclaimer" className="hover:text-cyan-600">Disclaimer</Link></li>
+              <h4 className="font-bold mb-4" style={{ color: 'var(--text-main)' }}>Legal</h4>
+              <ul className="space-y-2 text-sm" style={{ color: 'var(--text-sub)' }}>
+                <li><Link to="/privacy-policy" className="hover:underline">Privacy Policy</Link></li>
+                <li><Link to="/terms-and-conditions" className="hover:underline">Terms & Conditions</Link></li>
+                <li><Link to="/disclaimer" className="hover:underline">Disclaimer</Link></li>
               </ul>
             </div>
           </div>
-          <div className="text-center text-sm text-slate-600 dark:text-slate-400">
+          <div className="text-center text-sm" style={{ color: 'var(--text-muted)' }}>
             © 2026 Drawboxs. All rights reserved.
           </div>
         </div>

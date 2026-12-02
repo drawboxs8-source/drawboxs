@@ -10,20 +10,31 @@ function BrandWithLiveViewers({ viewerCount }: { viewerCount: number }) {
   return (
     <div className="flex items-center gap-3">
       <Link to="/" className="flex items-center gap-2">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 flex items-center justify-center shadow-lg">
+        <div
+          className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg"
+          style={{
+            backgroundColor: 'var(--palette-10)',
+            boxShadow: '0 8px 20px -6px var(--palette-10-shadow)',
+          }}
+        >
           <span className="font-bold text-white text-xl">D</span>
         </div>
-        <span className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-600 to-violet-600 dark:from-cyan-400 dark:to-violet-400 bg-clip-text text-transparent">
+        <span className="text-xl sm:text-2xl brand-curly leading-none">
           Drawboxs
         </span>
       </Link>
 
       <div
-        className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/60 dark:bg-slate-800/60 border border-white/20 dark:border-slate-700/50 text-sm font-semibold text-slate-600 dark:text-slate-300"
+        className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-semibold"
         aria-label={`Live viewers: ${viewerCount}`}
         title="Live viewers"
+        style={{
+          backgroundColor: 'var(--palette-30)',
+          border: '1px solid var(--palette-30-border)',
+          color: 'var(--text-sub)',
+        }}
       >
-        <Eye className="w-4 h-4 text-green-500 flex-shrink-0" />
+        <Eye className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--palette-10)' }} />
         <span>{viewerCount}</span>
       </div>
     </div>
@@ -75,7 +86,7 @@ export default function Header() {
   if (isPublicPage) {
     return (
       <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-4">
-        <nav className="max-w-7xl mx-auto backdrop-blur-xl bg-white/60 dark:bg-slate-900/40 rounded-2xl border border-white/20 dark:border-slate-700/50 shadow-lg px-4 sm:px-6 py-3">
+        <nav className="max-w-7xl mx-auto palette-glass rounded-2xl shadow-lg px-4 sm:px-6 py-3">
           <div className="flex items-center justify-between gap-2">
             <BrandWithLiveViewers viewerCount={viewerCount} />
 
@@ -84,13 +95,14 @@ export default function Header() {
                 <div className="hidden sm:flex items-center gap-4">
                   <Link
                     to="/login"
-                    className="px-6 py-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    className="px-6 py-2 rounded-full font-medium transition-colors"
+                    style={{ color: 'var(--text-main)' }}
                   >
                     Login
                   </Link>
                   <Link
                     to="/register"
-                    className="px-6 py-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all"
+                    className="px-6 py-2 rounded-full font-semibold palette-btn-primary"
                   >
                     Sign Up
                   </Link>
@@ -98,7 +110,8 @@ export default function Header() {
               )}
               <button
                 onClick={toggleTheme}
-                className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="p-2 rounded-full transition-colors cursor-pointer"
+                style={{ color: 'var(--text-main)' }}
                 aria-label="Toggle theme"
               >
                 {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
@@ -107,7 +120,8 @@ export default function Header() {
               {(isLanding || isPublicPricing) && (
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="sm:hidden p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className="sm:hidden p-2 rounded-full transition-colors cursor-pointer"
+                  style={{ color: 'var(--text-main)' }}
                   aria-label="Toggle navigation menu"
                 >
                   {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -123,19 +137,20 @@ export default function Header() {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                className="sm:hidden mt-4 pt-4 border-t border-slate-200 dark:border-slate-700 flex flex-col gap-3"
+                className="sm:hidden mt-4 pt-4 flex flex-col gap-3"
+                style={{ borderTop: '1px solid var(--palette-30-border)' }}
               >
                 <Link
                   to="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-4 py-2 w-full text-center rounded-xl bg-slate-100 dark:bg-slate-800 transition-colors"
+                  className="px-4 py-2 w-full text-center rounded-xl palette-btn-outline"
                 >
                   Login
                 </Link>
                 <Link
                   to="/register"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-4 py-2 w-full text-center rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-lg transition-all"
+                  className="px-4 py-2 w-full text-center rounded-xl palette-btn-primary"
                 >
                   Sign Up
                 </Link>
@@ -149,38 +164,47 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 px-4 sm:px-6 py-4">
-      <nav className="max-w-7xl mx-auto backdrop-blur-xl bg-white/60 dark:bg-slate-900/40 rounded-2xl border border-white/20 dark:border-slate-700/50 shadow-lg px-4 sm:px-6 py-3">
+      <nav className="max-w-7xl mx-auto palette-glass rounded-2xl shadow-lg px-4 sm:px-6 py-3">
         <div className="flex items-center justify-between gap-2">
           <BrandWithLiveViewers viewerCount={viewerCount} />
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-1">
-            {(isAdmin ? [{ to: '/admin', label: 'Admin Panel' }] : userLinks).map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`px-4 py-2 rounded-xl transition-all ${
-                  location.pathname === link.to
-                    ? 'bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-lg'
-                    : 'hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {(isAdmin ? [{ to: '/admin', label: 'Admin Panel' }] : userLinks).map((link) => {
+              const active = location.pathname === link.to;
+              return (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className="px-4 py-2 rounded-xl font-medium transition-all"
+                  style={
+                    active
+                      ? {
+                          backgroundColor: 'var(--palette-10)',
+                          color: '#ffffff',
+                          boxShadow: '0 8px 20px -6px var(--palette-10-shadow)',
+                        }
+                      : { color: 'var(--text-sub)' }
+                  }
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
 
           <div className="flex items-center gap-3">
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="p-2 rounded-full transition-colors cursor-pointer"
+              style={{ color: 'var(--text-main)' }}
               aria-label="Toggle theme"
             >
               {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
             </button>
             <button
               onClick={handleLogout}
-              className="hidden lg:block px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white hover:opacity-90 transition-all shadow-lg"
+              className="hidden lg:block px-4 py-2 rounded-xl font-medium palette-btn-primary cursor-pointer"
             >
               Logout
             </button>
@@ -188,7 +212,8 @@ export default function Header() {
             {/* Mobile menu button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="lg:hidden p-2 rounded-full transition-colors cursor-pointer"
+              style={{ color: 'var(--text-main)' }}
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -203,26 +228,31 @@ export default function Header() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden mt-4 pt-4 border-t border-slate-200 dark:border-slate-700"
+              className="lg:hidden mt-4 pt-4"
+              style={{ borderTop: '1px solid var(--palette-30-border)' }}
             >
               <div className="flex flex-col gap-2">
-                {(isAdmin ? [{ to: '/admin', label: 'Admin Panel' }] : userLinks).map((link) => (
-                  <Link
-                    key={link.to}
-                    to={link.to}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`px-4 py-2 rounded-xl transition-all ${
-                      location.pathname === link.to
-                        ? 'bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-lg'
-                        : 'hover:bg-slate-100 dark:hover:bg-slate-800'
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                {(isAdmin ? [{ to: '/admin', label: 'Admin Panel' }] : userLinks).map((link) => {
+                  const active = location.pathname === link.to;
+                  return (
+                    <Link
+                      key={link.to}
+                      to={link.to}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="px-4 py-2 rounded-xl font-medium transition-all"
+                      style={
+                        active
+                          ? { backgroundColor: 'var(--palette-10)', color: '#ffffff' }
+                          : { color: 'var(--text-sub)' }
+                      }
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
                 <button
                   onClick={handleLogout}
-                  className="px-4 py-2 mt-2 w-full text-left rounded-xl bg-gradient-to-r from-red-500 to-orange-600 text-white shadow-lg transition-all"
+                  className="px-4 py-2 mt-2 w-full text-left rounded-xl bg-red-600 text-white font-medium cursor-pointer"
                 >
                   Logout
                 </button>

@@ -7,7 +7,6 @@ import {
   FileText,
   Gift,
   HelpCircle,
-  Sparkles,
   Trash2,
   X,
 } from 'lucide-react';
@@ -94,8 +93,14 @@ export default function Rewards() {
 
   if (loading) {
     return (
-      <div className="min-h-screen pb-20 flex items-center justify-center dark:bg-[#0a0a0c] bg-slate-950">
-        <div className="w-16 h-16 rounded-full border-4 border-cyan-400/80 border-t-transparent animate-spin" />
+      <div
+        className="min-h-screen pb-20 flex items-center justify-center"
+        style={{ backgroundColor: 'var(--palette-60)' }}
+      >
+        <div
+          className="w-16 h-16 rounded-full border-4 border-t-transparent animate-spin"
+          style={{ borderColor: 'var(--palette-10)', borderTopColor: 'transparent' }}
+        />
       </div>
     );
   }
@@ -118,108 +123,78 @@ export default function Rewards() {
     toast.success('Offer noted! Check your email or retailer for details.');
   };
 
-  if (selectedReward) {
-    const { card, isExpired } = getCardInfo(selectedReward);
-
-    return (
-      <div className="min-h-screen bg-white text-slate-950 dark:bg-slate-950 dark:text-white">
-        <Header />
-
-        <main className="mx-auto max-w-xl px-4 pb-12 pt-6 sm:px-6">
-          <div className="mb-5 flex items-center justify-between gap-3">
-            <button
-              onClick={() => setSelectedReward(null)}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to rewards
-            </button>
-          </div>
-
-          <section className="space-y-5">
-            <button
-              type="button"
-              onClick={() => openRewardLink(card.couponLink)}
-              className="block w-full rounded-[26px] border border-slate-200 bg-white p-3 shadow-sm transition hover:border-cyan-300 dark:border-slate-700 dark:bg-slate-900"
-            >
-              {card.image ? (
-                <img
-                  src={card.image}
-                  alt={card.title || 'Reward'}
-                  className="h-[260px] w-full rounded-[18px] object-contain sm:h-[360px]"
-                />
-              ) : (
-                <div className="flex h-[260px] items-center justify-center rounded-[18px] bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300 sm:h-[360px]">
-                  <Gift className="h-12 w-12" />
-                </div>
-              )}
-            </button>
-
-            <div className="rounded-[24px] border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">
-                Description
-              </div>
-              <p className="mt-3 text-base leading-7 text-slate-800 dark:text-slate-100">
-                {card.description || 'No description was uploaded for this coupon.'}
-              </p>
-            </div>
-
-            <div className="rounded-[24px] border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">
-                {isExpired ? 'Expired on' : 'Expires on'}
-              </div>
-              <p className="mt-3 text-base font-bold text-slate-950 dark:text-white">
-                {formatRewardDate(selectedReward.expiresAt)}
-              </p>
-            </div>
-          </section>
-        </main>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen pb-20 font-sans bg-[#f3f7fb] text-slate-950">
+    <div
+      className="min-h-screen pb-20 font-sans"
+      style={{ backgroundColor: 'var(--palette-60)', color: 'var(--text-main)' }}
+    >
       <Header />
 
       <div className="relative overflow-hidden pt-8 px-4 sm:px-6">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-[8%] top-20 h-40 w-40 rounded-full bg-cyan-200/50 blur-3xl" />
-          <div className="absolute right-[10%] top-12 h-48 w-48 rounded-full bg-amber-100/70 blur-3xl" />
-        </div>
-
         <div className="relative max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-8 sm:mb-10 rounded-[28px] border border-slate-200 bg-white p-6 sm:p-8 shadow-[0_24px_70px_rgba(15,23,42,0.08)]"
+            className="mb-8 sm:mb-10 rounded-[28px] p-6 sm:p-8 shadow-lg"
+            style={{
+              backgroundColor: 'var(--palette-30)',
+              border: '1px solid var(--palette-30-border)',
+            }}
           >
             <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-slate-700">
-                  <Sparkles className="h-3.5 w-3.5" />
+                <div
+                  className="mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em]"
+                  style={{
+                    backgroundColor: 'var(--palette-10-soft)',
+                    border: '1px solid var(--palette-10-border)',
+                    color: 'var(--palette-10)',
+                  }}
+                >
+                  <Gift className="h-3.5 w-3.5" />
                   Weekly Offers
                 </div>
-                <h1 className="flex items-center gap-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 shadow-lg shadow-cyan-500/20">
+                <h1 className="flex items-center gap-3 text-3xl font-black tracking-tight sm:text-4xl" style={{ color: 'var(--text-main)' }}>
+                  <span
+                    className="flex h-12 w-12 items-center justify-center rounded-2xl shadow-lg"
+                    style={{ backgroundColor: 'var(--palette-10)', color: '#ffffff' }}
+                  >
                     <Gift className="h-6 w-6 text-white" />
                   </span>
                   My Rewards
                 </h1>
-                <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
+                <p className="mt-3 max-w-xl text-sm leading-6 sm:text-base" style={{ color: 'var(--text-sub)' }}>
                   Tap any coupon to view the uploaded offer details, coupon code, expiry date, and store link in
                   one readable reward screen.
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-3 sm:flex">
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
-                  <div className="text-xs uppercase tracking-[0.2em] text-slate-500">Total</div>
-                  <div className="mt-1 text-2xl font-bold text-slate-950">{rewards.length}</div>
+                <div
+                  className="rounded-2xl px-4 py-3"
+                  style={{
+                    backgroundColor: 'var(--palette-60)',
+                    border: '1px solid var(--palette-30-border)',
+                  }}
+                >
+                  <div className="text-xs uppercase tracking-[0.2em]" style={{ color: 'var(--text-muted)' }}>
+                    Total
+                  </div>
+                  <div className="mt-1 text-2xl font-bold" style={{ color: 'var(--text-main)' }}>
+                    {rewards.length}
+                  </div>
                 </div>
-                <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3">
-                  <div className="text-xs uppercase tracking-[0.2em] text-emerald-700">Unlocked</div>
-                  <div className="mt-1 text-2xl font-bold text-emerald-900">
+                <div
+                  className="rounded-2xl px-4 py-3"
+                  style={{
+                    backgroundColor: 'var(--palette-10-soft)',
+                    border: '1px solid var(--palette-10-border)',
+                  }}
+                >
+                  <div className="text-xs uppercase tracking-[0.2em]" style={{ color: 'var(--palette-10)' }}>
+                    Unlocked
+                  </div>
+                  <div className="mt-1 text-2xl font-bold" style={{ color: 'var(--palette-10)' }}>
                     {rewards.filter((reward) => reward.isUsed).length}
                   </div>
                 </div>
@@ -228,10 +203,19 @@ export default function Rewards() {
           </motion.div>
 
           {rewards.length === 0 ? (
-            <div className="rounded-[28px] border border-slate-200 bg-white px-6 py-20 text-center text-slate-500 shadow-sm">
-              <Sparkles className="mx-auto mb-4 h-16 w-16 opacity-50" />
-              <p className="text-lg font-semibold text-slate-950">No rewards assigned yet.</p>
-              <p className="mt-2 text-sm text-slate-500">Wait for the admin to upload new weekly rewards.</p>
+            <div
+              className="rounded-[28px] px-6 py-20 text-center shadow-sm"
+              style={{
+                backgroundColor: 'var(--palette-30)',
+                border: '1px solid var(--palette-30-border)',
+                color: 'var(--text-muted)',
+              }}
+            >
+              <Gift className="mx-auto mb-4 h-16 w-16 opacity-50" style={{ color: 'var(--palette-10)' }} />
+              <p className="text-lg font-semibold" style={{ color: 'var(--text-main)' }}>
+                No rewards assigned yet.
+              </p>
+              <p className="mt-2 text-sm">Wait for the admin to upload new weekly rewards.</p>
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
@@ -253,22 +237,23 @@ export default function Rewards() {
                         setSelectedReward(reward);
                       }
                     }}
-                    className={`group relative overflow-hidden rounded-[18px] border bg-white text-left shadow-[0_10px_28px_rgba(15,23,42,0.07)] transition-all duration-300 ${
-                      isExpired
-                        ? 'border-slate-200 opacity-65'
-                        : 'border-slate-200 hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-[0_16px_36px_rgba(8,145,178,0.14)]'
+                    className={`group relative overflow-hidden rounded-[18px] text-left shadow-md transition-all duration-300 ${
+                      isExpired ? 'opacity-65' : 'hover:-translate-y-0.5'
                     }`}
+                    style={{
+                      backgroundColor: 'var(--palette-30)',
+                      border: '1px solid var(--palette-30-border)',
+                    }}
                   >
-                    <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-cyan-50 to-transparent opacity-80" />
                     <div className="relative flex h-full flex-col">
                       <div className="flex items-center justify-between gap-2 px-2.5 pt-2.5 sm:px-3 sm:pt-3">
                         <span
                           className={`inline-flex rounded-full px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] sm:text-[10px] ${
                             isExpired
-                              ? 'bg-red-50 text-red-700'
+                              ? 'bg-red-500/15 text-red-600'
                               : isUsed
-                                ? 'bg-emerald-50 text-emerald-700'
-                                : 'bg-amber-50 text-amber-700'
+                                ? 'bg-green-500/15 text-green-600'
+                                : 'bg-blue-500/15 text-blue-600'
                           }`}
                         >
                           {isExpired ? 'Expired' : isUsed ? 'Unlocked' : 'Locked'}
@@ -277,14 +262,21 @@ export default function Rewards() {
                           type="button"
                           aria-label="Remove reward"
                           onClick={(event) => handleDelete(reward._id, event)}
-                          className="shrink-0 rounded-full bg-white p-1 text-red-600 transition hover:bg-red-50 hover:text-red-700"
+                          className="shrink-0 rounded-full p-1 text-red-600 transition hover:bg-red-500/15 cursor-pointer"
+                          style={{ backgroundColor: 'var(--palette-60)' }}
                         >
                           <X className="h-5 w-5 stroke-[3]" />
                         </button>
                       </div>
 
                       <div className="px-2.5 pt-2.5 sm:px-3 sm:pt-3">
-                        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-inner">
+                        <div
+                          className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-inner"
+                          style={{
+                            backgroundColor: 'var(--palette-60)',
+                            border: '1px solid var(--palette-30-border)',
+                          }}
+                        >
                           {card.image ? (
                             <img
                               src={card.image}
@@ -292,7 +284,7 @@ export default function Rewards() {
                               className="h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]"
                             />
                           ) : (
-                            <div className="flex h-full items-center justify-center bg-slate-200 text-slate-500">
+                            <div className="flex h-full items-center justify-center" style={{ color: 'var(--text-muted)' }}>
                               <Gift className="h-8 w-8" />
                             </div>
                           )}
@@ -300,7 +292,7 @@ export default function Rewards() {
                       </div>
 
                       <div className="flex flex-1 flex-col px-2.5 pb-3 pt-2.5 sm:px-3 sm:pb-3 sm:pt-3">
-                        <h3 className="line-clamp-2 text-[13px] font-bold leading-snug text-slate-950 sm:text-sm">
+                        <h3 className="line-clamp-2 text-[13px] font-bold leading-snug sm:text-sm" style={{ color: 'var(--text-main)' }}>
                           {card.title || 'Untitled reward'}
                         </h3>
                       </div>
@@ -315,14 +307,26 @@ export default function Rewards() {
 
       {selectedReward && (() => {
         const { card, isExpired, isUsed, hasCode, displayCode } = getCardInfo(selectedReward);
-        
+
         return (
-          <div className="fixed inset-0 z-[2147483600] overflow-y-auto bg-white text-slate-950 dark:bg-slate-950 dark:text-white">
-            <div className="mx-auto flex min-h-full w-full max-w-6xl flex-col bg-white text-slate-950 dark:bg-slate-950 dark:text-white">
-              <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 py-4 shadow-sm dark:border-slate-800 dark:bg-slate-950 sm:px-6">
+          <div
+            className="fixed inset-0 z-[2147483600] overflow-y-auto"
+            style={{ backgroundColor: 'var(--palette-60)', color: 'var(--text-main)' }}
+          >
+            <div
+              className="mx-auto flex min-h-full w-full max-w-6xl flex-col"
+              style={{ backgroundColor: 'var(--palette-60)', color: 'var(--text-main)' }}
+            >
+              <div
+                className="sticky top-0 z-10 flex shrink-0 items-center justify-between px-4 py-4 shadow-sm sm:px-6"
+                style={{
+                  backgroundColor: 'var(--palette-60)',
+                  borderBottom: '1px solid var(--palette-30-border)',
+                }}
+              >
                 <button
                   onClick={() => setSelectedReward(null)}
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold palette-btn-outline cursor-pointer"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   Back
@@ -331,20 +335,44 @@ export default function Rewards() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={(e) => handleDelete(selectedReward._id, e)}
-                    className="rounded-full border border-slate-200 bg-white p-2.5 text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-red-800 dark:hover:bg-red-950 dark:hover:text-red-300"
+                    className="rounded-full p-2.5 transition hover:text-red-600 cursor-pointer"
+                    style={{
+                      backgroundColor: 'var(--palette-30)',
+                      border: '1px solid var(--palette-30-border)',
+                      color: 'var(--text-sub)',
+                    }}
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
-                  <button className="rounded-full border border-slate-200 bg-white p-2.5 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+                  <button
+                    className="rounded-full p-2.5 transition cursor-pointer"
+                    style={{
+                      backgroundColor: 'var(--palette-30)',
+                      border: '1px solid var(--palette-30-border)',
+                      color: 'var(--text-sub)',
+                    }}
+                  >
                     <HelpCircle className="h-4 w-4" />
                   </button>
                 </div>
               </div>
 
-              <div className="grid flex-1 bg-white dark:bg-slate-950 lg:grid-cols-[1.05fr_0.95fr]">
-                <div className="border-b border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-6 lg:border-b-0 lg:border-r">
-                  <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-950">
-                    <div className="overflow-hidden rounded-[24px] bg-white p-4 dark:bg-slate-950">
+              <div className="grid flex-1 lg:grid-cols-[1.05fr_0.95fr]" style={{ backgroundColor: 'var(--palette-60)' }}>
+                <div
+                  className="p-4 sm:p-6"
+                  style={{
+                    backgroundColor: 'var(--palette-30)',
+                    borderBottom: '1px solid var(--palette-30-border)',
+                  }}
+                >
+                  <div
+                    className="overflow-hidden rounded-[28px] p-4 shadow-sm"
+                    style={{
+                      backgroundColor: 'var(--palette-60)',
+                      border: '1px solid var(--palette-30-border)',
+                    }}
+                  >
+                    <div className="overflow-hidden rounded-[24px] p-4" style={{ backgroundColor: 'var(--palette-60)' }}>
                       {card.image ? (
                         <img
                           src={card.image}
@@ -352,7 +380,7 @@ export default function Rewards() {
                           className="h-[180px] w-full rounded-[18px] object-contain sm:h-[260px] lg:h-[320px]"
                         />
                       ) : (
-                        <div className="flex h-[180px] items-center justify-center rounded-[18px] bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300 sm:h-[260px] lg:h-[320px]">
+                        <div className="flex h-[180px] items-center justify-center rounded-[18px] sm:h-[260px] lg:h-[320px]" style={{ backgroundColor: 'var(--palette-30)', color: 'var(--text-muted)' }}>
                           <Gift className="h-12 w-12" />
                         </div>
                       )}
@@ -360,50 +388,71 @@ export default function Rewards() {
                   </div>
 
                   <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-950">
-                      <div className="text-[11px] uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">Status</div>
-                      <div className="mt-2 text-base font-semibold text-slate-950 dark:text-white">
+                    <div
+                      className="rounded-2xl p-4"
+                      style={{ backgroundColor: 'var(--palette-60)', border: '1px solid var(--palette-30-border)' }}
+                    >
+                      <div className="text-[11px] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>Status</div>
+                      <div className="mt-2 text-base font-semibold" style={{ color: 'var(--text-main)' }}>
                         {isExpired ? 'Expired' : isUsed ? 'Unlocked' : 'Ready to unlock'}
                       </div>
                     </div>
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-950">
-                      <div className="text-[11px] uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">Code Type</div>
-                      <div className="mt-2 text-base font-semibold text-slate-950 dark:text-white">
+                    <div
+                      className="rounded-2xl p-4"
+                      style={{ backgroundColor: 'var(--palette-60)', border: '1px solid var(--palette-30-border)' }}
+                    >
+                      <div className="text-[11px] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>Code Type</div>
+                      <div className="mt-2 text-base font-semibold" style={{ color: 'var(--text-main)' }}>
                         {hasCode ? 'Coupon code' : 'No code needed'}
                       </div>
                     </div>
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-950">
-                      <div className="text-[11px] uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">Expires</div>
-                      <div className="mt-2 text-base font-semibold text-slate-950 dark:text-white">
+                    <div
+                      className="rounded-2xl p-4"
+                      style={{ backgroundColor: 'var(--palette-60)', border: '1px solid var(--palette-30-border)' }}
+                    >
+                      <div className="text-[11px] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>Expires</div>
+                      <div className="mt-2 text-base font-semibold" style={{ color: 'var(--text-main)' }}>
                         {formatRewardDate(selectedReward.expiresAt)}
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex flex-col bg-white p-4 pb-10 dark:bg-slate-950 sm:p-6 sm:pb-10">
+                <div className="flex flex-col p-4 pb-10 sm:p-6 sm:pb-10" style={{ backgroundColor: 'var(--palette-60)' }}>
                   <div className="mb-6">
-                    <div className="inline-flex rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-700 dark:border-cyan-900 dark:bg-cyan-950 dark:text-cyan-200">
+                    <div
+                      className="inline-flex rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em]"
+                      style={{
+                        backgroundColor: 'var(--palette-10-soft)',
+                        border: '1px solid var(--palette-10-border)',
+                        color: 'var(--palette-10)',
+                      }}
+                    >
                       Reward details
                     </div>
-                    <h2 className="mt-4 text-2xl font-black leading-tight text-slate-950 dark:text-white sm:text-3xl">
+                    <h2 className="mt-4 text-2xl font-black leading-tight sm:text-3xl" style={{ color: 'var(--text-main)' }}>
                       {card.title || 'Untitled reward'}
                     </h2>
-                    <p className="mt-3 text-sm leading-7 text-slate-700 dark:text-slate-200 sm:text-base">
+                    <p className="mt-3 text-sm leading-7 sm:text-base" style={{ color: 'var(--text-sub)' }}>
                       {card.description || 'No detailed description has been added for this reward yet.'}
                     </p>
                   </div>
 
                   {isExpired ? (
-                      <div className="rounded-[24px] border border-red-200 bg-red-50 p-5 text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
-                        This offer expired on {formatRewardDate(selectedReward.expiresAt)}.
-                      </div>
-                    ) : (
-                    <div className="rounded-[28px] border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-900">
+                    <div className="rounded-[24px] border border-red-500/30 bg-red-500/10 p-5 text-red-600">
+                      This offer expired on {formatRewardDate(selectedReward.expiresAt)}.
+                    </div>
+                  ) : (
+                    <div
+                      className="rounded-[28px] p-5"
+                      style={{ backgroundColor: 'var(--palette-30)', border: '1px solid var(--palette-30-border)' }}
+                    >
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <div className="text-[11px] uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">Coupon access</div>
-                          <div className="mt-2 break-all text-2xl font-black tracking-[0.12em] text-slate-950 dark:text-white">
+                          <div className="text-[11px] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
+                            Coupon access
+                          </div>
+                          <div className="mt-2 break-all text-2xl font-black tracking-[0.12em]" style={{ color: 'var(--text-main)' }}>
                             {isUsed ? displayCode : '********'}
                           </div>
                         </div>
@@ -413,7 +462,7 @@ export default function Rewards() {
                               navigator.clipboard.writeText(displayCode || '');
                               toast.success('Coupon code copied!');
                             }}
-                            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800"
+                            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold palette-btn-outline cursor-pointer"
                           >
                             <Copy className="h-4 w-4" />
                             Copy
@@ -421,7 +470,7 @@ export default function Rewards() {
                         ) : null}
                       </div>
 
-                      <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                      <p className="mt-3 text-sm leading-6" style={{ color: 'var(--text-sub)' }}>
                         {isUsed
                           ? 'Use this code at checkout, or tap the button below to open the offer page.'
                           : 'Unlock the reward first, then copy the code or open the retailer page.'}
@@ -431,14 +480,14 @@ export default function Rewards() {
                         {!isUsed ? (
                           <button
                             onClick={() => handleReveal(selectedReward._id)}
-                            className="rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
+                            className="rounded-2xl px-5 py-4 text-sm font-bold palette-btn-primary cursor-pointer"
                           >
                             Unlock Reward
                           </button>
                         ) : (
                           <button
                             onClick={() => openRewardLink(card.couponLink)}
-                            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
+                            className="inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-4 text-sm font-bold palette-btn-primary cursor-pointer"
                           >
                             Open Offer
                             <ExternalLink className="h-4 w-4" />
@@ -447,7 +496,7 @@ export default function Rewards() {
 
                         <button
                           onClick={() => openRewardLink(card.couponLink)}
-                          className="rounded-2xl border border-slate-200 bg-white px-5 py-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800"
+                          className="rounded-2xl px-5 py-4 text-sm font-semibold palette-btn-outline cursor-pointer"
                         >
                           {isUsed ? 'Visit Store' : 'Preview Offer'}
                         </button>
@@ -456,37 +505,47 @@ export default function Rewards() {
                   )}
 
                   <div className="mt-6 space-y-3">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
-                      <div className="flex items-center gap-3 text-sm font-semibold text-slate-950 dark:text-white">
-                        <Clock className="h-4 w-4 text-cyan-600 dark:text-cyan-300" />
+                    <div
+                      className="rounded-2xl p-4"
+                      style={{ backgroundColor: 'var(--palette-30)', border: '1px solid var(--palette-30-border)' }}
+                    >
+                      <div className="flex items-center gap-3 text-sm font-semibold" style={{ color: 'var(--text-main)' }}>
+                        <Clock className="h-4 w-4" style={{ color: 'var(--palette-10)' }} />
                         {isExpired ? 'Expired on' : 'Expires on'} {formatRewardDate(selectedReward.expiresAt)}
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
-                      <div className="flex items-center gap-3 text-sm font-semibold text-slate-950 dark:text-white">
-                        <FileText className="h-4 w-4 text-cyan-600 dark:text-cyan-300" />
+                    <div
+                      className="rounded-2xl p-4"
+                      style={{ backgroundColor: 'var(--palette-30)', border: '1px solid var(--palette-30-border)' }}
+                    >
+                      <div className="flex items-center gap-3 text-sm font-semibold" style={{ color: 'var(--text-main)' }}>
+                        <FileText className="h-4 w-4" style={{ color: 'var(--palette-10)' }} />
                         Coupon description
                       </div>
-                      <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                      <p className="mt-2 text-sm leading-6" style={{ color: 'var(--text-sub)' }}>
                         {card.description || 'No extra offer details are available right now.'}
                       </p>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
-                      <div className="flex items-center gap-3 text-sm font-semibold text-slate-950 dark:text-white">
-                        <ExternalLink className="h-4 w-4 text-cyan-600 dark:text-cyan-300" />
+                    <div
+                      className="rounded-2xl p-4"
+                      style={{ backgroundColor: 'var(--palette-30)', border: '1px solid var(--palette-30-border)' }}
+                    >
+                      <div className="flex items-center gap-3 text-sm font-semibold" style={{ color: 'var(--text-main)' }}>
+                        <ExternalLink className="h-4 w-4" style={{ color: 'var(--palette-10)' }} />
                         URL link
                       </div>
                       {card.couponLink ? (
                         <button
                           onClick={() => openRewardLink(card.couponLink)}
-                          className="mt-2 break-all text-left text-sm font-semibold leading-6 text-blue-700 underline-offset-4 hover:underline dark:text-cyan-300"
+                          className="mt-2 break-all text-left text-sm font-semibold leading-6 underline-offset-4 hover:underline cursor-pointer"
+                          style={{ color: 'var(--palette-10)' }}
                         >
                           {card.couponLink}
                         </button>
                       ) : (
-                        <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+                        <p className="mt-2 text-sm leading-6" style={{ color: 'var(--text-muted)' }}>
                           No URL was uploaded for this coupon.
                         </p>
                       )}
@@ -498,27 +557,6 @@ export default function Rewards() {
           </div>
         );
       })()}
-
-    </div>
-  );
-}
-
-function DetailRow({
-  icon,
-  title,
-  children,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-950">
-      <div className="flex items-center gap-3 text-sm font-semibold text-slate-950 dark:text-white">
-        <span className="text-cyan-600 dark:text-cyan-300">{icon}</span>
-        {title}
-      </div>
-      <div className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{children}</div>
     </div>
   );
 }

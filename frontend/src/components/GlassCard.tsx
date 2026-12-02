@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { motion } from 'motion/react';
 
 interface GlassCardProps {
@@ -6,22 +6,28 @@ interface GlassCardProps {
   className?: string;
   hover?: boolean;
   neonBorder?: boolean;
+  style?: CSSProperties;
 }
 
-export default function GlassCard({ children, className = '', hover = false, neonBorder = false }: GlassCardProps) {
-  const baseClasses = `
-    backdrop-blur-xl bg-white/70 dark:bg-slate-900/50
-    border border-white/20 dark:border-slate-700/50
-    rounded-3xl shadow-xl
-    ${neonBorder ? 'ring-1 ring-cyan-400/50 dark:ring-violet-500/50' : ''}
+export default function GlassCard({
+  children,
+  className = '',
+  hover = false,
+  neonBorder = false,
+  style,
+}: GlassCardProps) {
+  const classes = `
+    palette-glass rounded-3xl shadow-xl
+    ${neonBorder ? 'palette-glass-accent' : ''}
     ${className}
   `;
 
   if (hover) {
     return (
       <motion.div
-        className={baseClasses}
-        whileHover={{ scale: 1.02, y: -5 }}
+        className={classes}
+        style={style}
+        whileHover={{ scale: 1.02, y: -4 }}
         transition={{ type: 'spring', stiffness: 300 }}
       >
         {children}
@@ -29,5 +35,9 @@ export default function GlassCard({ children, className = '', hover = false, neo
     );
   }
 
-  return <div className={baseClasses}>{children}</div>;
+  return (
+    <div className={classes} style={style}>
+      {children}
+    </div>
+  );
 }

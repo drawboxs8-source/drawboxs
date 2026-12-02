@@ -9,32 +9,22 @@ export default function PrivacyPolicy() {
       <Header />
       <div className="pt-8 px-6">
         <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-8"
-          >
-            <h1 className="text-4xl font-bold mb-4 flex items-center gap-3">
-              <Shield className="w-10 h-10 text-cyan-500" /> Privacy Policy
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+            <h1 className="text-4xl font-bold mb-4 flex items-center gap-3" style={{ color: 'var(--text-main)' }}>
+              <Shield className="w-10 h-10" style={{ color: 'var(--palette-10)' }} /> Privacy Policy
             </h1>
-            <p className="text-slate-600 dark:text-slate-400">
-              Last updated: {new Date().toLocaleDateString()}
-            </p>
+            <p style={{ color: 'var(--text-muted)' }}>Last updated: {new Date().toLocaleDateString()}</p>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-          >
-            <GlassCard className="p-8 space-y-6 text-slate-700 dark:text-slate-300">
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+            <GlassCard className="p-8 space-y-6" style={{ color: 'var(--text-sub)' }}>
               <section>
-                <h2 className="text-2xl font-bold mb-3 text-slate-900 dark:text-white">1. Introduction</h2>
+                <h2 className="text-2xl font-bold mb-3" style={{ color: 'var(--text-main)' }}>1. Introduction</h2>
                 <p>Welcome to Drawboxs. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website and tell you about your privacy rights and how the law protects you.</p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-3 text-slate-900 dark:text-white">2. Data We Collect</h2>
+                <h2 className="text-2xl font-bold mb-3" style={{ color: 'var(--text-main)' }}>2. Data We Collect</h2>
                 <p>We may collect, use, store and transfer different kinds of personal data about you which we have grouped together as follows:</p>
                 <ul className="list-disc pl-6 mt-2 space-y-2">
                   <li><strong>Identity Data:</strong> includes first name, last name, username or similar identifier.</li>
@@ -44,7 +34,7 @@ export default function PrivacyPolicy() {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-3 text-slate-900 dark:text-white">3. How We Use Your Data</h2>
+                <h2 className="text-2xl font-bold mb-3" style={{ color: 'var(--text-main)' }}>3. How We Use Your Data</h2>
                 <p>We will only use your personal data when the law allows us to. Most commonly, we will use your personal data in the following circumstances:</p>
                 <ul className="list-disc pl-6 mt-2 space-y-2">
                   <li>Where we need to perform the contract we are about to enter into or have entered into with you.</li>

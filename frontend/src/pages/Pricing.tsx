@@ -15,7 +15,6 @@ type Plan = {
   period: string;
   duration: number;
   uploads: string;
-  color: string;
   popular?: boolean;
   features: string[];
 };
@@ -67,7 +66,6 @@ export default function Pricing() {
       period: '/plan',
       duration: 3,
       uploads: '3 bills/day',
-      color: 'from-cyan-400 to-blue-600',
       features: [
         '3 uploads per day',
         'Scratch cards enabled',
@@ -82,7 +80,6 @@ export default function Pricing() {
       period: '/plan',
       duration: 6,
       uploads: '3 bills/day',
-      color: 'from-yellow-400 to-orange-500',
       popular: true,
       features: [
         '3 uploads per day',
@@ -98,7 +95,6 @@ export default function Pricing() {
       period: '/plan',
       duration: 12,
       uploads: '3 bills/day',
-      color: 'from-purple-400 to-pink-600',
       features: [
         '3 uploads per day',
         'Scratch cards enabled',
@@ -109,7 +105,7 @@ export default function Pricing() {
   ];
 
   const partners = [
-    'Amazon', 'Flipkart', 'BigBasket', 'Swiggy', 'Zomato', 'DMart', 'Myntra', 'Paytm Mall'
+    'Amazon', 'Flipkart', 'BigBasket', 'Swiggy', 'Zomato', 'DMart', 'Myntra', 'Paytm Mall',
   ];
 
   const handleCreatePayment = async (plan: Plan) => {
@@ -151,9 +147,7 @@ export default function Pricing() {
 
       checkout.open();
     } catch (error: any) {
-      toast.error(
-        error?.response?.data?.message || 'Failed to start payment'
-      );
+      toast.error(error?.response?.data?.message || 'Failed to start payment');
     } finally {
       setCreatingPaymentFor(null);
     }
@@ -170,8 +164,10 @@ export default function Pricing() {
             animate={{ opacity: 1, y: 0 }}
             className="mb-16 text-center"
           >
-            <h1 className="mb-4 text-5xl font-bold md:text-6xl">Choose Your Plan</h1>
-            <p className="text-xl text-slate-600 dark:text-slate-400">
+            <h1 className="mb-4 text-5xl font-bold md:text-6xl" style={{ color: 'var(--text-main)' }}>
+              Choose Your Plan
+            </h1>
+            <p className="text-xl" style={{ color: 'var(--text-muted)' }}>
               Unlock higher earnings with premium plans
             </p>
           </motion.div>
@@ -187,41 +183,59 @@ export default function Pricing() {
                 <GlassCard
                   hover
                   neonBorder={plan.popular}
-                  className={`relative flex h-full flex-col p-8 ${
-                    plan.popular ? 'scale-105 ring-2 ring-violet-500' : ''
-                  }`}
+                  className={`relative flex h-full flex-col p-8 ${plan.popular ? 'scale-105' : ''}`}
                 >
                   {plan.popular ? (
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-purple-500 to-pink-600 px-6 py-2 font-bold text-white shadow-lg">
+                    <div
+                      className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full px-6 py-2 font-bold text-white shadow-lg"
+                      style={{ backgroundColor: 'var(--palette-10)' }}
+                    >
                       Most Popular
                     </div>
                   ) : null}
 
-                  <div className={`mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${plan.color} shadow-lg`}>
-                    <plan.icon className="h-8 w-8 text-white" />
+                  <div
+                    className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl shadow-lg"
+                    style={{
+                      backgroundColor: plan.popular ? 'var(--palette-10)' : 'var(--palette-60)',
+                      border: plan.popular ? 'none' : '1px solid var(--palette-30-border)',
+                      color: plan.popular ? '#ffffff' : 'var(--palette-10)',
+                    }}
+                  >
+                    <plan.icon className="h-8 w-8" />
                   </div>
 
-                  <h3 className="mb-2 text-2xl font-bold">{plan.name}</h3>
+                  <h3 className="mb-2 text-2xl font-bold" style={{ color: 'var(--text-main)' }}>
+                    {plan.name}
+                  </h3>
 
                   <div className="mb-6">
-                    <span className="bg-gradient-to-r from-cyan-600 to-violet-600 bg-clip-text text-5xl font-bold text-transparent dark:from-cyan-400 dark:to-violet-400">
+                    <span className="text-5xl font-bold" style={{ color: 'var(--palette-10)' }}>
                       {`₹${plan.amount}`}
                     </span>
-                    <span className="text-slate-600 dark:text-slate-400">{plan.period}</span>
+                    <span style={{ color: 'var(--text-muted)' }}>{plan.period}</span>
                   </div>
 
                   <div className="mb-6 flex gap-3">
-                    <div className="flex-1 rounded-xl border border-cyan-500/20 bg-gradient-to-br from-cyan-500/10 to-violet-500/10 p-3">
-                      <div className="mb-1 text-xs text-slate-600 dark:text-slate-400">Daily Limit</div>
-                      <div className="text-lg font-bold">{plan.uploads.split(' ')[0]}</div>
+                    <div
+                      className="flex-1 rounded-xl p-3"
+                      style={{
+                        backgroundColor: 'var(--palette-10-soft)',
+                        border: '1px solid var(--palette-10-border)',
+                      }}
+                    >
+                      <div className="mb-1 text-xs" style={{ color: 'var(--text-muted)' }}>Daily Limit</div>
+                      <div className="text-lg font-bold" style={{ color: 'var(--text-main)' }}>
+                        {plan.uploads.split(' ')[0]}
+                      </div>
                     </div>
                   </div>
 
                   <ul className="mb-8 flex-grow space-y-3">
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-3">
-                        <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-green-500" />
-                        <span className="text-sm text-slate-600 dark:text-slate-400">{feature}</span>
+                        <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0" style={{ color: 'var(--palette-10)' }} />
+                        <span className="text-sm" style={{ color: 'var(--text-sub)' }}>{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -238,10 +252,7 @@ export default function Pricing() {
                   <Link
                     to={`/payment-upload?plan=${encodeURIComponent(plan.name)}&duration=${plan.duration}&amount=${plan.amount}`}
                   >
-                    <GlowButton
-                      variant="outline"
-                      className="w-full border-dashed"
-                    >
+                    <GlowButton variant="outline" className="w-full border-dashed">
                       Upload Payment Screenshot
                     </GlowButton>
                   </Link>
@@ -257,14 +268,14 @@ export default function Pricing() {
             className="mb-16"
           >
             <GlassCard className="p-8">
-              <h2 className="mb-8 text-center text-3xl font-bold">
+              <h2 className="mb-8 text-center text-3xl font-bold" style={{ color: 'var(--text-main)' }}>
                 Plan Comparison
               </h2>
 
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-slate-700">
+                    <tr style={{ borderBottom: '1px solid var(--palette-30-border)', color: 'var(--text-main)' }}>
                       <th className="px-6 py-4 text-left font-semibold">Feature</th>
                       <th className="px-6 py-4 text-center font-semibold">3 Months</th>
                       <th className="px-6 py-4 text-center font-semibold">6 Months</th>
@@ -272,29 +283,26 @@ export default function Pricing() {
                     </tr>
                   </thead>
 
-                  <tbody>
-                    <tr className="border-b border-slate-100 dark:border-slate-800">
+                  <tbody style={{ color: 'var(--text-sub)' }}>
+                    <tr style={{ borderBottom: '1px solid var(--palette-30-border)' }}>
                       <td className="px-6 py-4">Daily Upload Limit</td>
                       <td className="px-6 py-4 text-center">3 Bills</td>
-                      <td className="px-6 py-4 text-center font-bold text-cyan-600 dark:text-violet-400">3 Bills</td>
-                      <td className="px-6 py-4 text-center font-bold text-purple-600 dark:text-pink-400">3 Bills</td>
+                      <td className="px-6 py-4 text-center font-bold" style={{ color: 'var(--palette-10)' }}>3 Bills</td>
+                      <td className="px-6 py-4 text-center font-bold" style={{ color: 'var(--palette-10)' }}>3 Bills</td>
                     </tr>
-
-                    <tr className="border-b border-slate-100 dark:border-slate-800">
+                    <tr style={{ borderBottom: '1px solid var(--palette-30-border)' }}>
                       <td className="px-6 py-4">Plan Validity</td>
                       <td className="px-6 py-4 text-center">3 Months</td>
                       <td className="px-6 py-4 text-center">6 Months</td>
                       <td className="px-6 py-4 text-center">12 Months</td>
                     </tr>
-
-                    <tr className="border-b border-slate-100 dark:border-slate-800">
+                    <tr style={{ borderBottom: '1px solid var(--palette-30-border)' }}>
                       <td className="px-6 py-4">Scratch Cards</td>
                       <td className="px-6 py-4 text-center">Enabled</td>
                       <td className="px-6 py-4 text-center">Enabled</td>
                       <td className="px-6 py-4 text-center">Enabled</td>
                     </tr>
-
-                    <tr className="border-b border-slate-100 dark:border-slate-800">
+                    <tr>
                       <td className="px-6 py-4">Support</td>
                       <td className="px-6 py-4 text-center">Email Support</td>
                       <td className="px-6 py-4 text-center">Priority Support</td>
@@ -313,7 +321,7 @@ export default function Pricing() {
             className="mb-16"
           >
             <GlassCard className="p-8">
-              <h3 className="mb-8 text-center text-2xl font-bold">
+              <h3 className="mb-8 text-center text-2xl font-bold" style={{ color: 'var(--text-main)' }}>
                 Accepted Bills From Partner Platforms
               </h3>
 
@@ -324,7 +332,8 @@ export default function Pricing() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.6 + index * 0.05 }}
-                    className="rounded-2xl border border-white/20 bg-white/40 p-6 text-center text-lg font-bold backdrop-blur-xl transition-transform hover:scale-105 dark:border-slate-700/50 dark:bg-slate-800/40"
+                    className="rounded-2xl p-6 text-center text-lg font-bold palette-glass transition-transform hover:scale-105"
+                    style={{ color: 'var(--palette-10)' }}
                   >
                     {partner}
                   </motion.div>
@@ -339,8 +348,10 @@ export default function Pricing() {
             transition={{ delay: 0.6 }}
           >
             <GlassCard className="p-8 text-center">
-              <h3 className="mb-4 text-2xl font-bold">How to Activate Your Plan</h3>
-              <div className="mx-auto max-w-2xl space-y-4 text-slate-600 dark:text-slate-400">
+              <h3 className="mb-4 text-2xl font-bold" style={{ color: 'var(--text-main)' }}>
+                How to Activate Your Plan
+              </h3>
+              <div className="mx-auto max-w-2xl space-y-4" style={{ color: 'var(--text-sub)' }}>
                 <p>1. Choose your preferred plan above</p>
                 <p>2. Click the pay button to open a fresh Razorpay checkout for that plan</p>
                 <p>3. Complete payment securely and keep the screenshot</p>
