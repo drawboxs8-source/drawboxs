@@ -44,8 +44,15 @@ export default function Header() {
   const isLanding = location.pathname === '/';
   const isAuth = location.pathname === '/login' || location.pathname === '/register';
   const isAdmin = location.pathname === '/admin';
+  const isLegalPage =
+    location.pathname === '/privacy-policy' ||
+    location.pathname === '/terms-and-conditions' ||
+    location.pathname === '/disclaimer';
   const isPublicPricing = location.pathname === '/pricing' && !isLoggedIn;
-  const isPublicPage = isLanding || isAuth || isPublicPricing;
+  const isPublicLegal = isLegalPage && !isLoggedIn;
+  const showGuestHeaderActions = isLanding || isPublicPricing || isPublicLegal;
+  const isPublicPage = isLanding || isAuth || isPublicPricing || isPublicLegal;
+  const useFixedHeader = isLanding || isAuth;
 
   useEffect(() => {
     const syncAuthState = () => {
@@ -78,13 +85,17 @@ export default function Header() {
 
   if (isPublicPage) {
     return (
-      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-4">
+      <header
+        className={`${
+          useFixedHeader ? 'fixed top-0 left-0 right-0' : 'sticky top-0'
+        } z-50 px-4 sm:px-6 py-4`}
+      >
         <nav className="max-w-7xl mx-auto palette-glass rounded-2xl shadow-lg px-4 sm:px-6 py-3">
           <div className="flex items-center justify-between gap-2">
             <BrandWithLiveViewers viewerCount={viewerCount} />
 
             <div className="flex items-center gap-2 sm:gap-4">
-              {(isLanding || isPublicPricing) && (
+              {showGuestHeaderActions && (
                 <div className="hidden sm:flex items-center gap-3">
                   <button
                     type="button"
@@ -121,7 +132,7 @@ export default function Header() {
                 {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
               </button>
 
-              {(isLanding || isPublicPricing) && (
+              {showGuestHeaderActions && (
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                   className="sm:hidden p-2 rounded-full transition-colors cursor-pointer"
@@ -136,7 +147,7 @@ export default function Header() {
 
           {/* Mobile Navigation for Landing */}
           <AnimatePresence>
-            {mobileMenuOpen && (isLanding || isPublicPricing) && (
+            {mobileMenuOpen && showGuestHeaderActions && (
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
