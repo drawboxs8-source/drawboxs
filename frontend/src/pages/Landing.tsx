@@ -212,11 +212,11 @@ export default function Landing() {
     <div className="min-h-screen">
       <Header />
 
-      {/* Hero Section: LiquidChrome + Glassmorphism matching the whole website */}
+      {/* Hero Section: LiquidChrome + Translucent Glassmorphism matching the whole website */}
       <section
         className="relative overflow-hidden px-4 sm:px-6"
         style={{
-          minHeight: '88vh',
+          minHeight: '92vh',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -224,10 +224,17 @@ export default function Landing() {
           paddingBottom: '5rem',
         }}
       >
-        {/* Interactive LiquidChrome Shader Backdrop */}
-        <div className="absolute inset-0" style={{ zIndex: 0 }}>
+        {/* Interactive LiquidChrome Shader Backdrop with seamless bottom fade */}
+        <div
+          className="absolute inset-0"
+          style={{
+            zIndex: 0,
+            maskImage: 'linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%)',
+          }}
+        >
           <LiquidChrome
-            color={isLight ? '#dbeafe' : '#c4b5fd'}
+            color={isLight ? '#a5b4fc' : '#c4b5fd'}
             speed={0.2}
             amplitude={0.3}
             detail={4}
@@ -243,29 +250,36 @@ export default function Landing() {
           />
         </div>
 
-        {/* Soft bottom gradient to blend seamlessly into the page background below */}
-        <div
-          className="absolute left-0 right-0 bottom-0 pointer-events-none"
-          style={{
-            zIndex: 1,
-            height: '7rem',
-            background: isLight
-              ? 'linear-gradient(to bottom, transparent, rgba(248, 250, 252, 0.9))'
-              : 'linear-gradient(to bottom, transparent, rgba(15, 23, 42, 0.9))',
-          }}
-        />
-
-        <div className="max-w-4xl mx-auto w-full text-center relative" style={{ zIndex: 10 }}>
+        <div className="max-w-3xl mx-auto w-full text-center relative" style={{ zIndex: 10 }}>
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <GlassCard
-              neonBorder
-              className="p-8 md:p-12 shadow-2xl"
+            <div
+              className="p-8 md:p-12 rounded-3xl"
+              style={{
+                background: isLight
+                  ? 'rgba(255, 255, 255, 0.34)'
+                  : 'rgba(15, 23, 42, 0.42)',
+                backdropFilter: 'blur(14px) saturate(140%)',
+                WebkitBackdropFilter: 'blur(14px) saturate(140%)',
+                border: isLight
+                  ? '1px solid rgba(255, 255, 255, 0.58)'
+                  : '1px solid rgba(255, 255, 255, 0.16)',
+                boxShadow: isLight
+                  ? '0 24px 64px -16px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.72)'
+                  : '0 24px 64px -16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+              }}
             >
-              <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full backdrop-blur-xl bg-white/60 dark:bg-slate-900/40 border border-white/20 dark:border-slate-700/50">
+              <div
+                className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full"
+                style={{
+                  background: isLight ? 'rgba(255, 255, 255, 0.58)' : 'rgba(15, 23, 42, 0.55)',
+                  border: isLight ? '1px solid rgba(255, 255, 255, 0.75)' : '1px solid rgba(255, 255, 255, 0.16)',
+                  backdropFilter: 'blur(10px)',
+                }}
+              >
                 <Receipt className="w-4 h-4 text-cyan-600 dark:text-violet-400" />
                 <span className="text-sm font-semibold bg-gradient-to-r from-cyan-600 to-violet-600 dark:from-cyan-400 dark:to-violet-400 bg-clip-text text-transparent">
                   Turn Your Bills Into Cash
@@ -276,11 +290,17 @@ export default function Landing() {
                 Drawboxs
               </h1>
 
-              <p className="text-xl md:text-2xl font-semibold text-slate-600 dark:text-slate-300 mb-4 max-w-3xl mx-auto">
+              <p
+                className="text-xl md:text-2xl font-semibold mb-4 max-w-3xl mx-auto"
+                style={{ color: isLight ? '#1e293b' : '#f1f5f9' }}
+              >
                 Earn Coins by Uploading Bills
               </p>
 
-              <p className="text-lg text-slate-500 dark:text-slate-400 mb-8 max-w-2xl mx-auto">
+              <p
+                className="text-lg mb-8 max-w-2xl mx-auto"
+                style={{ color: isLight ? '#334155' : '#cbd5e1' }}
+              >
                 Upload your shopping bills, scratch cards for instant rewards, earn coins, and withdraw real money straight to your bank.
               </p>
 
@@ -292,7 +312,14 @@ export default function Landing() {
                   </GlowButton>
                 </Link>
                 <Link to="/pricing">
-                  <GlowButton variant="outline" className="inline-flex items-center gap-2 cursor-pointer">
+                  <GlowButton
+                    variant="outline"
+                    className="inline-flex items-center gap-2 cursor-pointer"
+                    style={{
+                      backgroundColor: isLight ? 'rgba(255, 255, 255, 0.5)' : 'rgba(15, 23, 42, 0.45)',
+                      backdropFilter: 'blur(10px)',
+                    }}
+                  >
                     <CreditCard className="w-4 h-4" />
                     <span>View Plans</span>
                   </GlowButton>
@@ -307,14 +334,20 @@ export default function Landing() {
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full backdrop-blur-xl bg-white/60 dark:bg-slate-800/60 border border-white/20 dark:border-slate-700/50 text-sm font-medium text-slate-600 dark:text-slate-300"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium"
+                    style={{
+                      background: isLight ? 'rgba(255, 255, 255, 0.56)' : 'rgba(15, 23, 42, 0.5)',
+                      border: isLight ? '1px solid rgba(255, 255, 255, 0.72)' : '1px solid rgba(255, 255, 255, 0.14)',
+                      color: isLight ? '#1e293b' : '#e2e8f0',
+                      backdropFilter: 'blur(10px)',
+                    }}
                   >
                     <item.icon className="w-4 h-4 text-cyan-600 dark:text-violet-400" />
                     <span>{item.label}</span>
                   </div>
                 ))}
               </div>
-            </GlassCard>
+            </div>
           </motion.div>
         </div>
       </section>
