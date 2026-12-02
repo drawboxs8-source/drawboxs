@@ -9,16 +9,7 @@ import toast from 'react-hot-toast';
 function BrandWithLiveViewers({ viewerCount }: { viewerCount: number }) {
   return (
     <div className="flex items-center gap-3">
-      <Link to="/" className="flex items-center gap-2">
-        <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg"
-          style={{
-            backgroundColor: 'var(--palette-10)',
-            boxShadow: '0 8px 20px -6px var(--palette-10-shadow)',
-          }}
-        >
-          <span className="font-bold text-white text-xl">D</span>
-        </div>
+      <Link to="/" className="flex items-center">
         <span className="text-xl sm:text-2xl brand-curly leading-none">
           Drawboxs
         </span>
