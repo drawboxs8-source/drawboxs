@@ -97,17 +97,14 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
                 href="https://razorpay.me/@Drawboxs"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full text-sm font-semibold mb-4 transition-colors"
+                className="inline-flex items-center justify-center rounded-full text-sm font-semibold mb-4 palette-btn-primary cursor-pointer"
                 style={{
-                  gap: '0.4rem',
-                  padding: '0.45rem 1.1rem',
-                  backgroundColor: 'var(--palette-10-soft)',
-                  border: '1px solid var(--palette-10-border)',
-                  color: 'var(--palette-10)',
+                  gap: '0.5rem',
+                  padding: '0.6rem 1.5rem',
                   textDecoration: 'none',
                 }}
               >
-                <span>https://razorpay.me/@Drawboxs</span>
+                <span>Donate UPI</span>
                 <ExternalLink className="w-4 h-4 flex-shrink-0" />
               </a>
 
