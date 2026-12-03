@@ -111,21 +111,20 @@ router.put(
       const expiry =
         new Date();
 
-      expiry.setMonth(
-        expiry.getMonth() +
-        (payment.planDuration || 1)
-      );
+      const durationMonths = Number(payment.planDuration) || 1;
+      expiry.setMonth(expiry.getMonth() + durationMonths);
 
-      // 3️⃣ Activate user plan
+      // 3️⃣ Activate user plan & allow bill uploads
       await User.findByIdAndUpdate(
         payment.userId,
         {
+          isApproved: true,
           planPurchased: true,
           canUploadBills: true,
           planName:
             payment.planName,
           planDuration:
-            payment.planDuration,
+            durationMonths,
           planExpiry:
             expiry,
           dailyLimit: 3
@@ -166,6 +165,22 @@ router.put(
       res.status(500).json(
         "Reject failed"
       );
+    }
+  }
+);
+
+router.delete(
+  "/delete-payment/:id",
+  async (req, res) => {
+    try {
+      const payment = await Payment.findByIdAndDelete(req.params.id);
+      if (!payment)
+        return res.status(404).json("Payment not found");
+
+      res.json("Payment deleted");
+    } catch (err) {
+      console.log(err);
+      res.status(500).json("Delete failed");
     }
   }
 );

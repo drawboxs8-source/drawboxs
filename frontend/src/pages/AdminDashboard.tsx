@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Users, FileCheck, CreditCard, Wallet, CheckCircle, X, Eye, ToggleLeft, ToggleRight } from 'lucide-react';
+import { Users, FileCheck, CreditCard, Wallet, CheckCircle, X, Eye, ToggleLeft, ToggleRight, Trash2 } from 'lucide-react';
 import Header from '../components/Header';
 import GlassCard from '../components/GlassCard';
 import { useState, useEffect } from 'react';
@@ -19,7 +19,7 @@ export default function AdminDashboard() {
     pendingWithdrawals: 0,
   });
   const [loading, setLoading] = useState(true);
-  const [selectedScreenshot, setSelectedScreenshot] = useState<string | null>(null);
+  const [selectedPayment, setSelectedPayment] = useState<any>(null);
 
   const [rewardData, setRewardData] = useState({
     title: '',
@@ -139,7 +139,8 @@ export default function AdminDashboard() {
     try {
       await API.put(`/admin/approve-payment/${paymentId}`);
       toast.dismiss(approveToast);
-      toast.success('Payment approved! Plan activated.');
+      toast.success('Payment approved! Plan activated and bill upload enabled.');
+      setSelectedPayment((prev: any) => (prev?._id === paymentId ? null : prev));
       fetchData();
     } catch {
       toast.dismiss(approveToast);
@@ -153,10 +154,25 @@ export default function AdminDashboard() {
       await API.put(`/admin/reject-payment/${paymentId}`);
       toast.dismiss(toastId);
       toast.success('Payment rejected');
+      setSelectedPayment((prev: any) => (prev?._id === paymentId ? null : prev));
       fetchData();
     } catch {
       toast.dismiss(toastId);
       toast.error('Reject failed');
+    }
+  };
+
+  const handleDeletePayment = async (paymentId: string) => {
+    const toastId = toast.loading('Deleting payment...');
+    try {
+      await API.delete(`/admin/delete-payment/${paymentId}`);
+      toast.dismiss(toastId);
+      toast.success('Payment deleted');
+      setSelectedPayment((prev: any) => (prev?._id === paymentId ? null : prev));
+      fetchData();
+    } catch {
+      toast.dismiss(toastId);
+      toast.error('Delete failed');
     }
   };
 
@@ -382,14 +398,14 @@ export default function AdminDashboard() {
                               </span>
                               <button
                                 onClick={() => handleApproveUser(user._id)}
-                                className="px-4 py-2 rounded-xl bg-green-600 text-white hover:bg-green-700 transition-colors flex items-center gap-2 cursor-pointer"
+                                className="palette-btn-success cursor-pointer"
                               >
                                 <CheckCircle className="w-4 h-4" />
                                 Approve
                               </button>
                               <button
                                 onClick={() => handleRejectUser(user._id)}
-                                className="px-4 py-2 rounded-xl bg-red-600 text-white hover:bg-red-700 transition-colors flex items-center gap-2 cursor-pointer"
+                                className="palette-btn-danger cursor-pointer"
                               >
                                 <X className="w-4 h-4" />
                                 Reject
@@ -456,13 +472,13 @@ export default function AdminDashboard() {
                                   </div>
                                 </div>
                               </div>
-                              <div className="flex items-center gap-3">
+                              <div className="flex items-center gap-3 flex-wrap">
                                 <button
                                   onClick={() => handleToggleUpload(user._id)}
-                                  className={`px-4 py-2 rounded-xl transition-colors flex items-center gap-2 cursor-pointer ${
+                                  className={`cursor-pointer ${
                                     user.canUploadBills
-                                      ? 'bg-green-600 text-white hover:bg-green-700'
-                                      : 'bg-slate-500 text-white hover:bg-slate-600'
+                                      ? 'palette-btn-success'
+                                      : 'palette-btn-neutral'
                                   }`}
                                 >
                                   {user.canUploadBills ? (
@@ -479,10 +495,10 @@ export default function AdminDashboard() {
                                 </button>
                                 <button
                                   onClick={() => handleRejectUser(user._id)}
-                                  className="px-4 py-2 rounded-xl bg-red-600 text-white hover:bg-red-700 transition-colors flex items-center gap-2 cursor-pointer"
+                                  className="palette-btn-danger cursor-pointer"
                                   title="Delete User"
                                 >
-                                  <X className="w-4 h-4" />
+                                  <Trash2 className="w-4 h-4" />
                                   Delete
                                 </button>
                               </div>
@@ -522,8 +538,18 @@ export default function AdminDashboard() {
                                 <CreditCard className="w-6 h-6 text-white" />
                               </div>
                               <div>
-                                <div className="font-bold text-lg" style={{ color: 'var(--text-main)' }}>
-                                  {payment.userId?.name || 'Unknown'}
+                                <div className="font-bold text-lg flex items-center gap-2 flex-wrap" style={{ color: 'var(--text-main)' }}>
+                                  <span>{payment.userId?.name || 'Unknown'}</span>
+                                  <span
+                                    className="px-2 py-1 text-xs rounded-full font-semibold"
+                                    style={
+                                      payment.status === 'Rejected'
+                                        ? { backgroundColor: 'rgba(217, 119, 6, 0.14)', color: '#d97706' }
+                                        : { backgroundColor: 'var(--palette-10-soft)', color: 'var(--palette-10)' }
+                                    }
+                                  >
+                                    {payment.status || 'Pending'}
+                                  </span>
                                 </div>
                                 <div className="text-sm" style={{ color: 'var(--text-sub)' }}>
                                   {payment.userId?.phone || payment.userId?.email || 'N/A'}
@@ -533,27 +559,37 @@ export default function AdminDashboard() {
                                 </div>
                               </div>
                             </div>
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-3 flex-wrap">
                               <button
-                                onClick={() => setSelectedScreenshot(payment.screenshot)}
-                                className="px-4 py-2 rounded-xl palette-btn-outline flex items-center gap-2 cursor-pointer"
+                                onClick={() => setSelectedPayment(payment)}
+                                className="px-4 py-2 rounded-xl palette-btn-outline inline-flex items-center gap-2 cursor-pointer"
                               >
                                 <Eye className="w-4 h-4" />
                                 View
                               </button>
                               <button
                                 onClick={() => handleApprovePayment(payment._id)}
-                                className="px-4 py-2 rounded-xl bg-green-600 text-white hover:bg-green-700 transition-colors flex items-center gap-2 cursor-pointer"
+                                className="palette-btn-success cursor-pointer"
                               >
                                 <CheckCircle className="w-4 h-4" />
                                 Approve
                               </button>
+                              {payment.status !== 'Rejected' && (
+                                <button
+                                  onClick={() => handleRejectPayment(payment._id)}
+                                  className="palette-btn-warning cursor-pointer"
+                                >
+                                  <X className="w-4 h-4" />
+                                  Reject
+                                </button>
+                              )}
                               <button
-                                onClick={() => handleRejectPayment(payment._id)}
-                                className="px-4 py-2 rounded-xl bg-red-600 text-white hover:bg-red-700 transition-colors flex items-center gap-2 cursor-pointer"
+                                onClick={() => handleDeletePayment(payment._id)}
+                                className="palette-btn-danger cursor-pointer"
+                                title="Delete Payment"
                               >
-                                <X className="w-4 h-4" />
-                                Reject
+                                <Trash2 className="w-4 h-4" />
+                                Delete
                               </button>
                             </div>
                           </div>
@@ -603,17 +639,17 @@ export default function AdminDashboard() {
                                 </div>
                               </div>
                             </div>
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-3 flex-wrap">
                               <button
                                 onClick={() => handleApproveWithdrawal(withdrawal._id)}
-                                className="px-4 py-2 rounded-xl bg-green-600 text-white hover:bg-green-700 transition-colors flex items-center gap-2 cursor-pointer"
+                                className="palette-btn-success cursor-pointer"
                               >
                                 <CheckCircle className="w-4 h-4" />
                                 Process Payment
                               </button>
                               <button
                                 onClick={() => handleRejectWithdrawal(withdrawal._id)}
-                                className="px-4 py-2 rounded-xl bg-red-600 text-white hover:bg-red-700 transition-colors flex items-center gap-2 cursor-pointer"
+                                className="palette-btn-danger cursor-pointer"
                               >
                                 <X className="w-4 h-4" />
                                 Reject
@@ -759,7 +795,7 @@ export default function AdminDashboard() {
                       <button
                         type="submit"
                         disabled={changingPassword}
-                        className="w-full py-3 rounded-2xl font-bold bg-red-600 text-white hover:bg-red-700 disabled:opacity-70 cursor-pointer"
+                        className="w-full py-3 rounded-2xl palette-btn-danger disabled:opacity-70 cursor-pointer"
                       >
                         {changingPassword ? 'Updating...' : 'Update Password'}
                       </button>
@@ -772,32 +808,73 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {selectedScreenshot && (
+      {selectedPayment && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm px-6"
-          onClick={() => setSelectedScreenshot(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center px-6"
+          style={{
+            backgroundColor: 'rgba(2, 6, 23, 0.78)',
+            backdropFilter: 'blur(6px)',
+            WebkitBackdropFilter: 'blur(6px)',
+          }}
+          onClick={() => setSelectedPayment(null)}
         >
           <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
+            initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.8, opacity: 0 }}
-            className="max-w-4xl w-full"
+            exit={{ scale: 0.9, opacity: 0 }}
+            className="max-w-2xl w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <GlassCard className="p-6">
+            <GlassCard className="p-6" style={{ backgroundColor: 'var(--palette-60)' }}>
               <div className="flex justify-between items-center mb-4">
-                <h3 className="text-xl font-bold" style={{ color: 'var(--text-main)' }}>
-                  Payment Screenshot
-                </h3>
+                <div>
+                  <h3 className="text-xl font-bold" style={{ color: 'var(--text-main)' }}>
+                    Payment Screenshot &mdash; {selectedPayment.userId?.name || 'User'}
+                  </h3>
+                  <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+                    {selectedPayment.planName || 'N/A'} Plan • ₹{selectedPayment.amount || 0}
+                  </p>
+                </div>
                 <button
-                  onClick={() => setSelectedScreenshot(null)}
+                  onClick={() => setSelectedPayment(null)}
                   className="p-2 rounded-full cursor-pointer"
                   style={{ color: 'var(--text-main)' }}
+                  aria-label="Close screenshot preview"
                 >
                   <X className="w-6 h-6" />
                 </button>
               </div>
-              <img src={selectedScreenshot} alt="Payment Screenshot" className="w-full rounded-2xl" />
+              <img
+                src={selectedPayment.screenshot}
+                alt="Payment Screenshot"
+                className="w-full rounded-2xl mb-4"
+                style={{ maxHeight: '62vh', objectFit: 'contain' }}
+              />
+              <div className="flex items-center justify-end gap-3 flex-wrap">
+                <button
+                  onClick={() => handleApprovePayment(selectedPayment._id)}
+                  className="palette-btn-success cursor-pointer"
+                >
+                  <CheckCircle className="w-4 h-4" />
+                  Approve
+                </button>
+                {selectedPayment.status !== 'Rejected' && (
+                  <button
+                    onClick={() => handleRejectPayment(selectedPayment._id)}
+                    className="palette-btn-warning cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                    Reject
+                  </button>
+                )}
+                <button
+                  onClick={() => handleDeletePayment(selectedPayment._id)}
+                  className="palette-btn-danger cursor-pointer"
+                >
+                  <Trash2 className="w-4 h-4" />
+                  Delete
+                </button>
+              </div>
             </GlassCard>
           </motion.div>
         </div>

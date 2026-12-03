@@ -286,7 +286,8 @@ export default function Header() {
                 })}
                 <button
                   onClick={handleLogout}
-                  className="px-4 py-2 mt-2 w-full text-left rounded-xl bg-red-600 text-white font-medium cursor-pointer"
+                  className="palette-btn-danger mt-2 w-full cursor-pointer"
+                  style={{ justifyContent: 'flex-start' }}
                 >
                   Logout
                 </button>

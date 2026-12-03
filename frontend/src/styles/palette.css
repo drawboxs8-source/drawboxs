@@ -139,6 +139,54 @@ body {
   background-color: var(--palette-10-soft);
 }
 
+.palette-btn-success,
+.palette-btn-warning,
+.palette-btn-danger,
+.palette-btn-neutral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.palette-btn-success {
+  background-color: #16a34a;
+}
+
+.palette-btn-success:hover:not(:disabled) {
+  background-color: #15803d;
+}
+
+.palette-btn-warning {
+  background-color: #d97706;
+}
+
+.palette-btn-warning:hover:not(:disabled) {
+  background-color: #b45309;
+}
+
+.palette-btn-danger {
+  background-color: #dc2626;
+}
+
+.palette-btn-danger:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+.palette-btn-neutral {
+  background-color: #475569;
+}
+
+.palette-btn-neutral:hover:not(:disabled) {
+  background-color: #334155;
+}
+
 .donation-modal-backdrop {
   position: fixed;
   inset: 0;

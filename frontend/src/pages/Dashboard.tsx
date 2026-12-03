@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { Coins, Upload, Wallet, Clock, Users, X } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import Header from '../components/Header';
 import GlassCard from '../components/GlassCard';
 import { useEffect, useRef, useState } from 'react';
@@ -8,6 +8,7 @@ import { API } from '../services/api';
 import toast from 'react-hot-toast';
 
 export default function Dashboard() {
+  const navigate = useNavigate();
   const [user, setUser] = useState<any>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -89,17 +90,31 @@ export default function Dashboard() {
       return;
     }
 
+    if (!user) {
+      toast.error('Loading your account details, please try again');
+      return;
+    }
+
+    const isPlanExpired = Boolean(
+      user.planExpiry && new Date(user.planExpiry).getTime() < Date.now()
+    );
+
+    if (!user.planPurchased || isPlanExpired) {
+      toast(
+        isPlanExpired
+          ? 'Your plan has expired. Please choose a plan.'
+          : 'Please purchase a plan to upload bills'
+      );
+      navigate('/pricing');
+      return;
+    }
+
     if (!user.canUploadBills) {
       toast.error("You don't have permission to upload bills. Contact admin.");
       return;
     }
 
-    if (!user.planPurchased) {
-      toast.error('Please purchase a plan first');
-      return;
-    }
-
-    if (user && user.billsUploadedToday >= (user.dailyLimit || 3)) {
+    if (user.billsUploadedToday >= (user.dailyLimit || 3)) {
       toast.error('Daily upload limit reached. Upgrade plan or try tomorrow.');
       return;
     }
@@ -120,6 +135,12 @@ export default function Dashboard() {
       toast.dismiss(uploadToast);
 
       if (!res.data.billId) {
+        if (res.data.requiresPlan) {
+          toast(res.data.message || 'Please purchase a plan to upload bills');
+          navigate('/pricing');
+          setUploading(false);
+          return;
+        }
         toast.error(res.data.message || 'Upload failed');
         setUploading(false);
         setSelectedFile(null);

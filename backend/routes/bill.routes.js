@@ -135,18 +135,28 @@ router.post(
       const user = await User.findById(req.user.id);
 
       // ✅ CHECK IF USER CAN UPLOAD
-      if (!user.canUploadBills)
-        return res.json({ message: "You don't have permission to upload bills. Contact admin." });
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
 
       if (!user.planPurchased)
-        return res.json({ message: "Buy plan first" });
+        return res.json({
+          requiresPlan: true,
+          message: "Please purchase a plan first"
+        });
 
       if (user.planExpiry && new Date(user.planExpiry) < new Date()) {
         user.planPurchased = false;
         user.canUploadBills = false;
         await user.save();
-        return res.json({ message: "Your plan has expired. Please buy a new plan." });
+        return res.json({
+          requiresPlan: true,
+          message: "Your plan has expired. Please buy a new plan."
+        });
       }
+
+      if (!user.canUploadBills)
+        return res.json({ message: "You don't have permission to upload bills. Contact admin." });
 
       /// Daily reset FIX
       const today = new Date();
