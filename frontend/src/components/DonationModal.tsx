@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Heart, X } from 'lucide-react';
+import { ExternalLink, Heart, X } from 'lucide-react';
 import donationScannerImg from '../assets/donation-scanner.jpg';
 
 interface DonationModalProps {
@@ -93,17 +93,23 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
                 />
               </div>
 
-              <div
-                className="inline-flex items-center justify-center rounded-full text-sm font-semibold mb-4"
+              <a
+                href="https://razorpay.me/@Drawboxs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center rounded-full text-sm font-semibold mb-4 transition-colors"
                 style={{
-                  padding: '0.4rem 1rem',
-                  backgroundColor: 'var(--palette-30)',
-                  border: '1px solid var(--palette-30-border)',
-                  color: 'var(--text-main)',
+                  gap: '0.4rem',
+                  padding: '0.45rem 1.1rem',
+                  backgroundColor: 'var(--palette-10-soft)',
+                  border: '1px solid var(--palette-10-border)',
+                  color: 'var(--palette-10)',
+                  textDecoration: 'none',
                 }}
               >
-                Donate Now &middot; UPI
-              </div>
+                <span>https://razorpay.me/@Drawboxs</span>
+                <ExternalLink className="w-4 h-4 flex-shrink-0" />
+              </a>
 
               <div
                 className="w-full rounded-2xl p-4 text-sm space-y-2"

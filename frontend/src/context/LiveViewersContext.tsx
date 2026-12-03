@@ -3,11 +3,13 @@ import { API } from '../services/api';
 
 interface LiveViewersContextType {
   viewerCount: number;
+  liveCount: number;
 }
 
 const LiveViewersContext = createContext<LiveViewersContextType | undefined>(undefined);
 
 const VIEWER_ID_KEY = 'drawboxs_viewer_id';
+const VISIT_COUNTED_KEY = 'drawboxs_visit_counted';
 const HEARTBEAT_INTERVAL_MS = 15_000;
 
 function getViewerId(): string {
@@ -27,8 +29,25 @@ function getViewerId(): string {
   }
 }
 
+function hasCountedVisit(): boolean {
+  try {
+    return sessionStorage.getItem(VISIT_COUNTED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markVisitCounted(): void {
+  try {
+    sessionStorage.setItem(VISIT_COUNTED_KEY, '1');
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
+}
+
 export function LiveViewersProvider({ children }: { children: ReactNode }) {
   const [viewerCount, setViewerCount] = useState<number>(1);
+  const [liveCount, setLiveCount] = useState<number>(1);
 
   useEffect(() => {
     const viewerId = getViewerId();
@@ -36,12 +55,28 @@ export function LiveViewersProvider({ children }: { children: ReactNode }) {
 
     const sendHeartbeat = async () => {
       try {
-        const res = await API.post<{ count?: number }>('/viewers/heartbeat', { viewerId });
-        if (active && typeof res.data?.count === 'number' && res.data.count >= 1) {
-          setViewerCount(res.data.count);
+        const isNewVisit = !hasCountedVisit();
+        const res = await API.post<{ count?: number; totalVisits?: number; liveCount?: number }>(
+          '/viewers/heartbeat',
+          { viewerId, isNewVisit }
+        );
+        if (isNewVisit) {
+          markVisitCounted();
+        }
+
+        const total =
+          typeof res.data?.totalVisits === 'number'
+            ? res.data.totalVisits
+            : res.data?.count;
+
+        if (active && typeof total === 'number' && total >= 1) {
+          setViewerCount(total);
+        }
+        if (active && typeof res.data?.liveCount === 'number' && res.data.liveCount >= 1) {
+          setLiveCount(res.data.liveCount);
         }
       } catch {
-        // Keep last known viewer count when backend is temporarily unreachable
+        // Keep last known visitor count when backend is temporarily unreachable
       }
     };
 
@@ -83,7 +118,7 @@ export function LiveViewersProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <LiveViewersContext.Provider value={{ viewerCount }}>
+    <LiveViewersContext.Provider value={{ viewerCount, liveCount }}>
       {children}
     </LiveViewersContext.Provider>
   );

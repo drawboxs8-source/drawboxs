@@ -7,7 +7,13 @@ import { motion, AnimatePresence } from 'motion/react';
 import toast from 'react-hot-toast';
 import DonationModal from './DonationModal';
 
-function BrandWithLiveViewers({ viewerCount }: { viewerCount: number }) {
+function BrandWithLiveViewers({
+  viewerCount,
+  liveCount,
+}: {
+  viewerCount: number;
+  liveCount: number;
+}) {
   const [showViewerCount, setShowViewerCount] = useState(false);
 
   return (
@@ -22,8 +28,16 @@ function BrandWithLiveViewers({ viewerCount }: { viewerCount: number }) {
         type="button"
         onClick={() => setShowViewerCount((prev) => !prev)}
         aria-expanded={showViewerCount}
-        aria-label={showViewerCount ? `Live viewers: ${viewerCount}` : 'Show live viewers count'}
-        title={showViewerCount ? 'Live viewers' : 'Click to show live viewers'}
+        aria-label={
+          showViewerCount
+            ? `Total website visitors: ${viewerCount}, watching now: ${liveCount}`
+            : 'Show total website visitors count'
+        }
+        title={
+          showViewerCount
+            ? `${viewerCount.toLocaleString()} total visitors • ${liveCount} watching now`
+            : 'Click to show total website visitors'
+        }
         className="inline-flex items-center justify-center rounded-full text-sm font-semibold cursor-pointer transition-all"
         style={{
           gap: '0.375rem',
@@ -34,7 +48,7 @@ function BrandWithLiveViewers({ viewerCount }: { viewerCount: number }) {
         }}
       >
         <Eye className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--palette-10)' }} />
-        {showViewerCount && <span>{viewerCount}</span>}
+        {showViewerCount && <span>{viewerCount.toLocaleString()}</span>}
       </button>
     </div>
   );
@@ -42,7 +56,7 @@ function BrandWithLiveViewers({ viewerCount }: { viewerCount: number }) {
 
 export default function Header() {
   const { theme, toggleTheme } = useTheme();
-  const { viewerCount } = useLiveViewers();
+  const { viewerCount, liveCount } = useLiveViewers();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [donationModalOpen, setDonationModalOpen] = useState(false);
@@ -99,7 +113,7 @@ export default function Header() {
       >
         <nav className="max-w-7xl mx-auto palette-glass rounded-2xl shadow-lg px-4 sm:px-6 py-3">
           <div className="flex items-center justify-between gap-2">
-            <BrandWithLiveViewers viewerCount={viewerCount} />
+            <BrandWithLiveViewers viewerCount={viewerCount} liveCount={liveCount} />
 
             <div className="flex items-center gap-2 sm:gap-4">
               {showGuestHeaderActions && (
@@ -207,7 +221,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 px-4 sm:px-6 py-4">
       <nav className="max-w-7xl mx-auto palette-glass rounded-2xl shadow-lg px-4 sm:px-6 py-3">
         <div className="flex items-center justify-between gap-2">
-          <BrandWithLiveViewers viewerCount={viewerCount} />
+          <BrandWithLiveViewers viewerCount={viewerCount} liveCount={liveCount} />
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-1">
