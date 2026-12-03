@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Heart, X } from 'lucide-react';
-import donationScannerImg from '../assets/donation-scanner.png';
+import donationScannerImg from '../assets/donation-scanner.jpg';
 
 interface DonationModalProps {
   isOpen: boolean;
@@ -82,14 +82,13 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
                 className="rounded-2xl overflow-hidden shadow-lg mb-4 bg-white"
                 style={{
                   width: '100%',
-                  maxWidth: '230px',
-                  padding: '0.5rem',
+                  maxWidth: '280px',
                   border: '1px solid var(--palette-30-border)',
                 }}
               >
                 <img
                   src={donationScannerImg}
-                  alt="Drawboxs UPI QR Code"
+                  alt="Drawboxs BHIM UPI QR Scanner - Google Pay, PhonePe, Paytm"
                   className="w-full h-auto block"
                 />
               </div>
@@ -115,9 +114,6 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
                   color: 'var(--text-sub)',
                 }}
               >
-                <p className="font-medium" style={{ color: 'var(--text-main)' }}>
-                  Donate whatever you can. Even a small amount matters.
-                </p>
                 <p>🙏 A small donation from anyone can change someone&apos;s life.</p>
                 <p className="font-medium" style={{ color: 'var(--palette-10)' }}>
                   God&apos;s blessings will always be upon you.

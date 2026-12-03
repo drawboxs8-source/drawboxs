@@ -8,6 +8,8 @@ import toast from 'react-hot-toast';
 import DonationModal from './DonationModal';
 
 function BrandWithLiveViewers({ viewerCount }: { viewerCount: number }) {
+  const [showViewerCount, setShowViewerCount] = useState(false);
+
   return (
     <div className="flex items-center gap-3">
       <Link to="/" className="flex items-center">
@@ -16,19 +18,24 @@ function BrandWithLiveViewers({ viewerCount }: { viewerCount: number }) {
         </span>
       </Link>
 
-      <div
-        className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-semibold"
-        aria-label={`Live viewers: ${viewerCount}`}
-        title="Live viewers"
+      <button
+        type="button"
+        onClick={() => setShowViewerCount((prev) => !prev)}
+        aria-expanded={showViewerCount}
+        aria-label={showViewerCount ? `Live viewers: ${viewerCount}` : 'Show live viewers count'}
+        title={showViewerCount ? 'Live viewers' : 'Click to show live viewers'}
+        className="inline-flex items-center justify-center rounded-full text-sm font-semibold cursor-pointer transition-all"
         style={{
+          gap: '0.375rem',
+          padding: showViewerCount ? '0.25rem 0.75rem' : '0.375rem',
           backgroundColor: 'var(--palette-30)',
           border: '1px solid var(--palette-30-border)',
           color: 'var(--text-sub)',
         }}
       >
         <Eye className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--palette-10)' }} />
-        <span>{viewerCount}</span>
-      </div>
+        {showViewerCount && <span>{viewerCount}</span>}
+      </button>
     </div>
   );
 }
